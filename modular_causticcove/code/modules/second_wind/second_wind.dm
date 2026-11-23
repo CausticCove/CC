@@ -96,6 +96,21 @@
 	if(owner.stamina > (owner.max_stamina - 50)) //Give them a minimum of 50 stamina as well as a starting amount.
 		owner.stamina_add(-(owner.stamina - (owner.max_stamina - 50)))
 
+	//Once they are most likely ready to go... GET THE FUCK UP, SAMURAI. And get your ass out of here. (Mimicked Surge's effects for this bit!)
+	owner.SetUnconscious(0)
+	owner.SetSleeping(0)
+	owner.SetParalyzed(0)
+	owner.SetImmobilized(0)
+	owner.SetStun(0)
+	owner.SetKnockdown(0)
+	if(owner.has_status_effect(/datum/status_effect/incapacitating/off_balanced))
+		owner.remove_status_effect(/datum/status_effect/incapacitating/off_balanced)
+	if(iscarbon(owner))
+		var/mob/living/carbon/carbon_target = owner
+		carbon_target.stam_paralyzed = FALSE
+	owner.set_resting(FALSE)
+	owner.rest_locked_until = world.time + phase_length //Increased the 'cannot rest' timer from Surge's 1 second, to 10 seconds (by default) for the Phasing duration.
+
 	//Apply the phasing effect from the Dagger Special
 	owner.pass_flags |= PASSMOB
 	ADD_TRAIT(owner, TRAIT_GRABIMMUNE, TRAIT_STATUS_EFFECT)
