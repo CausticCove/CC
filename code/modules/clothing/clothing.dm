@@ -113,6 +113,11 @@
 	adjusted_inv_value &= ~flag
 	adjusted_inv_value |= (flags_inv & flag)
 
+/obj/item/clothing/proc/adjust_inv_flags(base)
+	if(!adjusted_inv_mask)
+		return base
+	return (base & ~adjusted_inv_mask) | (adjusted_inv_value & adjusted_inv_mask)
+
 /obj/item/proc/get_detail_state(base_state)
 	return base_state
 
