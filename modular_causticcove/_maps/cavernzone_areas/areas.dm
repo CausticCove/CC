@@ -120,6 +120,7 @@
 				/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob = 10)
 	converted_type = /area/rogue/under/cavemaze
 	threat_region = THREAT_REGION_INFESTED_CITY
+	var/list/recent_intruders = list()
 
 /area/rogue/under/infestedcitadel/Entered(atom/movable/AM)
 	..()
