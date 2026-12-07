@@ -121,6 +121,41 @@
 	converted_type = /area/rogue/under/cavemaze
 	threat_region = THREAT_REGION_INFESTED_CITY
 
+/area/rogue/under/infestedcitadel/Entered(atom/movable/AM)
+	..()
+	if(!GLOB.active_hags.len)
+		return
+
+	var/mob/living/L = AM
+	if(!istype(L) || !L.client || L.stat == DEAD)
+		return
+
+	if(L in GLOB.active_hags)
+		return
+
+	GLOB.bogged_players += L.real_name
+
+	if(recent_intruders[L] && recent_intruders[L] > world.time)
+		return
+
+	recent_intruders[L] = world.time + 1 MINUTES
+	for(var/mob/living/H in GLOB.active_hags)
+		to_chat(H, span_boldwarning("The roots of your sanctum shiver... a soul named [L.name] has stepped within [src.name]."))
+
+/area/rogue/under/infestedcitadel/Exited(atom/movable/AM)
+	. = ..()
+	if(!GLOB.active_hags.len)
+		return
+
+	var/mob/living/L = AM
+	if(!istype(L) || !L.client || L.stat == DEAD)
+		return
+
+	if(L in GLOB.active_hags)
+		return
+
+	GLOB.bogged_players -= L.real_name
+
 /area/rogue/under/ironlake
 	name = "Iron Lake"
 	first_time_text = "Iron Lake"
