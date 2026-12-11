@@ -29,7 +29,6 @@
 	. = ..()
 	user.update_fov_angles()
 
-
 /obj/item/clothing/head/roguetown/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Middle-clicking headwear cycles ears/hair visual.")
