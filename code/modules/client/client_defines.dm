@@ -161,6 +161,7 @@
 	var/list/listedturf_appearances
 	/// Whether the living-only Stats tab is currently shown in the statbrowser.
 	var/statbrowser_stats_shown = FALSE
+	var/statbrowser_admin_tabs_shown = FALSE
 
 	var/list/open_popups = list()
 
