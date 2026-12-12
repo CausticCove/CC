@@ -1,0 +1,24 @@
+{
+	"map_name": "Cavern Zone",
+	"map_path": "map_files/cavernzone",
+	"map_file": ["cavernzone.dmm", "cove_wretch_coast.dmm"],
+	"traits": [
+		{ "Name": "Cavern Zone", "Up": true },
+		{ "Up": true, "Down": true },
+		{ "Up": true, "Down": true },
+		{ "Up": true, "Down": true },
+		{ "Down": true },
+		{ "Name": "cove_wretch_coast", "Up": true },
+		{ "Up": true, "Down": true },
+		{ "Down": true }
+	],
+	"minetype": null,
+	"space_empty_levels": 0,
+	"space_ruin_levels": 0,
+	"shuttles": {
+		"cargo": "cargo_rogue",
+		"ferry": "ferry_base",
+		"whiteship": "whiteship_box",
+		"emergency": "emergency_rogue"
+	}
+}

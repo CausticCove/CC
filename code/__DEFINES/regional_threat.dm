@@ -34,3 +34,11 @@
 #define THREAT_REGION_FRESH_RIVER "River"	//Closest to the town, mostly near the soilsons.
 #define THREAT_REGION_DEEP_DUNES "Deep Dunes" //Far from the town
 #define THREAT_REGION_DESERT_UNDERDARK "Underdark" //Desert Map's underdark
+
+//CC Edit - Cavern Map
+#define THREAT_REGION_MISTY_GROVE "Misty Grove"
+#define THREAT_REGION_SALT_BASIN "Salt Basin"
+#define THREAT_REGION_IRON_LAKE "Iron Lake"
+#define THREAT_REGION_UNDERSEA "Undersea"
+#define THREAT_REGION_INFESTED_CITY "Infested Land"
+#define THREAT_REGION_FROZEN_SETTLEMENT "Frozen Settlement"
