@@ -6,7 +6,7 @@
 	startTurfY = 1
 
 /datum/mapGenerator/cavernzone
-	modules = list(/datum/mapGeneratorModule/mistygrovegen, /datum/mapGeneratorModule/saltbasin, /datum/mapGeneratorModule/mushroomspawning, /datum/mapGeneratorModule/dankdepths, /datum/mapGeneratorModule/sakuratunnels, /datum/mapGeneratorModule/restinggrounds, /datum/mapGeneratorModule/ironlake, /datum/mapGeneratorModule/frozendeath)
+	modules = list(/datum/mapGeneratorModule/mistygrovegen, /datum/mapGeneratorModule/saltbasin, /datum/mapGeneratorModule/mushroomspawning, /datum/mapGeneratorModule/dankdepths, /datum/mapGeneratorModule/sakuratunnels, /datum/mapGeneratorModule/restinggrounds, /datum/mapGeneratorModule/ironlake, /datum/mapGeneratorModule/frozendeath, /datum/mapGeneratorModule/townflora)
 
 /datum/mapGeneratorModule/mistygrovegen
 	clusterCheckFlags = CLUSTER_CHECK_NONE
