@@ -106,3 +106,55 @@
 	H.adjust_skillrank(/datum/skill/misc/climbing, 4, TRUE)
 	H.adjust_skillrank(/datum/skill/misc/swimming, 4, TRUE)
 	ADD_TRAIT(src, TRAIT_DODGEEXPERT, INNATE_TRAIT)
+
+/mob/living/carbon/human/species/anthromorphsmall/npc/ringleader
+	rat_outfit = /datum/outfit/job/roguetown/rat_ringleader_npc
+
+/datum/outfit/job/roguetown/rat_ringleader_npc/pre_equip(mob/living/carbon/human/H)
+	head =  /obj/item/clothing/head/roguetown/helmet/leather/advanced
+	neck = /obj/item/clothing/neck/roguetown/coif/heavypadding
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/studded
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	pants = /obj/item/clothing/under/roguetown/trou/leather/explorer
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
+
+	H.STASTR = 12
+	H.STASPD = 14
+	H.STACON = 10
+	H.STAWIL = 13
+	H.STAINT = 16
+	var/loadout = rand(1,8)
+	switch(loadout)
+		if(1)
+			r_hand = /obj/item/rogueweapon/sword/sabre/hook
+		if(2)
+			r_hand = /obj/item/rogueweapon/sword/sabre/stalker
+		if(3)
+			r_hand = /obj/item/rogueweapon/sword/sabre/wodao
+		if(4)
+			r_hand = /obj/item/rogueweapon/sword/cutlass
+		if(5)
+			r_hand = /obj/item/rogueweapon/sword/rapier/silver
+		if(6)
+			r_hand = /obj/item/rogueweapon/sword/rapier/wideguard
+		if(7)
+			r_hand = /obj/item/rogueweapon/sword/amber
+		if(8)
+			r_hand = /obj/item/rogueweapon/sword/falchion
+
+
+	H.adjust_skillrank(/datum/skill/combat/polearms, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/crossbows, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/bows, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/maces, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/axes, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/wrestling, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/unarmed, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/misc/athletics, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/swords, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/shields, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/knives, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/misc/climbing, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/misc/swimming, 5, TRUE)
+	ADD_TRAIT(src, TRAIT_DODGEEXPERT, INNATE_TRAIT)

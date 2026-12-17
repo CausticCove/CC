@@ -1,7 +1,7 @@
 /obj/effect/landmark/mapGenerator/rogue/cavernzone
 	mapGeneratorType = /datum/mapGenerator/cavernzone
-	endTurfX = 350
-	endTurfY = 350
+	endTurfX = 300
+	endTurfY = 300
 	startTurfX = 1
 	startTurfY = 1
 
@@ -26,10 +26,8 @@
 							/obj/structure/leyline/normal/grove = 0.5,
 							/obj/structure/closet/dirthole/closed/loot = 2,
 							/obj/structure/flora/roguegrass/maneater/real = 1,
-							/obj/structure/zizo_bane = 1,
 							/obj/effect/particle_effect/smoke/mistygrove = 6,
 							/mob/living/simple_animal/hostile/retaliate/rogue/fae/sprite = 0.05,
-							/obj/item/seeds/random = 0.05,
 						)
 	spawnableTurfs = list(/turf/open/floor/rogue/dirt = 5, /turf/open/floor/rogue/dirt = 3)
 	allowed_areas = list(/area/rogue/under/mistygrove)
@@ -53,27 +51,28 @@
 	clusterCheckFlags = CLUSTER_CHECK_SAME_ATOMS
 	allowed_areas = list(/area/rogue/under/infestedcitadel, /area/rogue/under/cavemaze, /area/rogue/under/unfinishedcanal)
 	allowed_turfs = list(/turf/open/floor/rogue/grasspurple)
-	spawnableAtoms = list(/obj/structure/flora/mushroomcluster = 20,
+	spawnableAtoms = list(/obj/structure/flora/mushroomcluster = 10,
 							/obj/structure/flora/roguegrass/thorn_bush = 10,
-							/obj/effect/spawner/lootdrop/rogueshroom/happy/random = 25,
-							/obj/structure/flora/rogueshroom/happy/metal = 0.2,
-							/obj/structure/flora/mushroomcluster = 20,
-							/obj/structure/flora/tinymushrooms = 20,
-							/obj/structure/glowshroom = 4,
-							/obj/structure/zizo_bane = 4,
-							/obj/structure/flora/roguegrass = 30,)
+							/obj/effect/spawner/lootdrop/rogueshroom/happy/random = 20,
+							/obj/structure/flora/mushroomcluster = 15,
+							/obj/structure/flora/tinymushrooms = 15,
+							/obj/structure/glowshroom = 2,
+							/obj/structure/zizo_bane = 1,
+							/obj/structure/flora/roguegrass = 30,
+							/mob/living/carbon/human/species/elf/dark/drowraider/ambush = 0.05,
+							/obj/item/natural/rock = 1,)
 
 /datum/mapGeneratorModule/dankdepths
 	clusterCheckFlags = CLUSTER_CHECK_NONE
-	allowed_turfs = list(/turf/open/water/swamp, /turf/open/floor/rogue/dirt)
+	allowed_turfs = list(/turf/open/water/swamp, /turf/open/water/swamp/deep, /turf/open/floor/rogue/dirt)
 	spawnableAtoms = list(/obj/structure/flora/roguegrass/water = 30,
 							/obj/structure/flora/roguegrass/swampweed = 5,
-							/obj/structure/glowshroom = 9,
+							/obj/structure/glowshroom = 2,
 							/obj/item/restraints/legcuffs/beartrap/armed = 2,
 							/mob/living/simple_animal/hostile/retaliate/rogue/troll/cave = 0.25,
 							/obj/effect/spawner/lootdrop/rogueshroom/happy/random = 15,
 						)
-	allowed_areas = list(/area/rogue/under/dankdepths)
+	allowed_areas = list(/area/rogue/under/dankdepths, /area/rogue/under/infestedcitadel)
 
 /datum/mapGeneratorModule/sakuratunnels
 	clusterCheckFlags = CLUSTER_CHECK_NONE
@@ -127,6 +126,10 @@
 							/obj/structure/flora/roguegrass/pyroclasticflowers = 1,
 							/obj/structure/flora/roguegrass/herb/random = 3,
 							/obj/structure/flora/roguetree/pine = 2,
+							/mob/living/carbon/human/species/dwarf/npc/husk = 0.15,
+							/mob/living/carbon/human/species/moth/npc/husk = 0.15,
+							/mob/living/carbon/human/species/anthromorphsmall/npc/husk = 0.15,
+							/mob/living/carbon/human/species/tabaxi/npc/husk = 0.15,
 						)
 	allowed_areas = list(/area/rogue/outdoors/fridgepass, /area/rogue/outdoors/frozensettlement)
 	spawnableTurfs = list(/turf/open/floor/rogue/grasscold = 20, /turf/open/floor/rogue/dirt = 20, /turf/open/floor/rogue/grassgrey = 20)
@@ -136,9 +139,10 @@
 	allowed_turfs = list(/turf/open/floor/rogue/grasscold)
 	spawnableAtoms = list(/obj/structure/flora/grass/brown = 3,
 							/obj/structure/flora/grass/green = 3,
-							/obj/structure/flora/roguegrass/herb/random = 3,
+							/obj/structure/flora/roguegrass/herb/random = 0.5,
 							/obj/structure/flora/roguetree/pine = 2,
-							/obj/structure/flora/roguegrass/bush = 3,
+							/obj/structure/flora/roguegrass/bush = 4,
+							/obj/structure/flora/roguegrass = 30,
 						)
 	allowed_areas = list(/area/rogue/outdoors/town)
 	spawnableTurfs = list(/turf/open/floor/rogue/snow = 10, /turf/open/floor/rogue/dirt = 10)
