@@ -91,6 +91,7 @@
 	strip_delay = 6 SECONDS
 	armor_class = ARMOR_CLASS_HEAVY
 	smeltresult = /obj/item/ingot/steelholy
+	color = "#FF4500"
 
 /obj/item/rogueweapon/flail/anchor
 	force = 20

@@ -60,14 +60,14 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ambush_mobs = list(
-				/mob/living/simple_animal/hostile/retaliate/rogue/bigrat = 30,
-				/mob/living/carbon/human/species/goblin/npc/ambush/cave = 20,
-				/mob/living/carbon/human/species/goblin/npc/archer/cave = 5,
-				/mob/living/carbon/human/species/skeleton/npc/ambush = 10,
-				/mob/living/carbon/human/species/human/northern/highwayman/ambush = 5,
-				/mob/living/simple_animal/hostile/retaliate/rogue/direbear = 5,
-				/mob/living/simple_animal/hostile/retaliate/rogue/minotaur = 5,
-				/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob = 10)
+				/mob/living/carbon/human/species/skeleton/npc/easy = 45,
+				/mob/living/carbon/human/species/skeleton/npc/medium = 30,
+				/mob/living/carbon/human/species/skeleton/npc/hard = 15,
+				/mob/living/carbon/human/species/skeleton/npc/miner = 30,
+				/mob/living/simple_animal/hostile/retaliate/rogue/elemental/crawler = 10,
+				/mob/living/simple_animal/hostile/retaliate/rogue/elemental/warden = 5,
+				/mob/living/simple_animal/hostile/retaliate/rogue/elemental/behemoth = 1,
+				/mob/living/simple_animal/hostile/retaliate/rogue/elemental/colossus = 1,)
 	converted_type = /area/rogue/under/cavemaze
 	threat_region = THREAT_REGION_SALT_BASIN
 
@@ -85,14 +85,16 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ambush_mobs = list(
-				/mob/living/simple_animal/hostile/retaliate/rogue/bigrat = 30,
-				/mob/living/carbon/human/species/goblin/npc/ambush/cave = 20,
-				/mob/living/carbon/human/species/goblin/npc/archer/cave = 5,
-				/mob/living/carbon/human/species/skeleton/npc/ambush = 10,
-				/mob/living/carbon/human/species/human/northern/highwayman/ambush = 5,
-				/mob/living/simple_animal/hostile/retaliate/rogue/direbear = 5,
-				/mob/living/simple_animal/hostile/retaliate/rogue/minotaur = 5,
-				/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob = 10)
+				/mob/living/carbon/human/species/tabaxi/npc = 20,
+				/mob/living/carbon/human/species/tabaxi/npc/archer = 20,
+				/mob/living/simple_animal/hostile/retaliate/rogue/wolf = 20,
+				/mob/living/simple_animal/hostile/retaliate/rogue/fox = 20,
+				/mob/living/simple_animal/hostile/retaliate/rogue/boar = 20,
+				/mob/living/simple_animal/hostile/retaliate/rogue/direbear = 20,
+				/mob/living/simple_animal/hostile/retaliate/rogue/fae/sprite = 15,
+				/mob/living/simple_animal/hostile/retaliate/rogue/fae/glimmerwing = 10,
+				/mob/living/simple_animal/hostile/retaliate/rogue/fae/dryad = 5,
+				/mob/living/simple_animal/hostile/retaliate/rogue/fae/sylph = 1,)
 	converted_type = /area/rogue/under/cavemaze
 	threat_region = THREAT_REGION_MISTY_GROVE
 
@@ -110,14 +112,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ambush_mobs = list(
-				/mob/living/simple_animal/hostile/retaliate/rogue/bigrat = 30,
-				/mob/living/carbon/human/species/goblin/npc/ambush/cave = 20,
-				/mob/living/carbon/human/species/goblin/npc/archer/cave = 5,
-				/mob/living/carbon/human/species/skeleton/npc/ambush = 10,
-				/mob/living/carbon/human/species/human/northern/highwayman/ambush = 5,
-				/mob/living/simple_animal/hostile/retaliate/rogue/direbear = 5,
-				/mob/living/simple_animal/hostile/retaliate/rogue/minotaur = 5,
-				/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob = 10)
+				/mob/living/carbon/human/species/elf/dark/drowraider/ambush = 100)
 	converted_type = /area/rogue/under/cavemaze
 	threat_region = THREAT_REGION_INFESTED_CITY
 	var/list/recent_intruders = list()
@@ -177,10 +172,33 @@
 				/mob/living/carbon/human/species/dwarf/mountain/npc/paalloy= 10,
 				/mob/living/simple_animal/hostile/retaliate/rogue/infernal/fiend = 15,
 				/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound = 10,
-				/mob/living/simple_animal/hostile/retaliate/rogue/elemental/crawler = 15,
-				/mob/living/simple_animal/hostile/retaliate/rogue/elemental/warden = 10)
+				/mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher = 5,
+				/mob/living/simple_animal/hostile/retaliate/rogue/infernal/fiend = 5)
 	converted_type = /area/rogue/under/cavemaze
 	threat_region = THREAT_REGION_IRON_LAKE
+
+/area/rogue/under/ironlake/Entered(atom/movable/AM)
+	. = ..()
+	if(!ishuman(AM))
+		return
+	var/mob/living/carbon/human/guy = AM
+	guy.apply_status_effect(/datum/status_effect/debuff/intenseheat)
+
+/area/rogue/under/ironlake/Exited(atom/movable/AM)
+	. = ..()
+	if(!ishuman(AM))
+		return
+	var/mob/living/carbon/human/guy = AM
+	guy.remove_status_effect(/datum/status_effect/debuff/intenseheat)
+
+/datum/status_effect/debuff/intenseheat
+	id = "ironlakedebuff"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/intenseheat
+	effectedstats = list(STATKEY_WIL = -2)
+
+/atom/movable/screen/alert/status_effect/debuff/intenseheat
+	name = "Intense Heat"
+	desc = "<span class='warning'>The heat makes it hard to move.</span>\n"
 
 /area/rogue/under/undersea
 	name = "Undersea"
@@ -196,14 +214,13 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ambush_mobs = list(
-				/mob/living/simple_animal/hostile/retaliate/rogue/bigrat = 30,
-				/mob/living/carbon/human/species/goblin/npc/ambush/cave = 20,
-				/mob/living/carbon/human/species/goblin/npc/archer/cave = 5,
-				/mob/living/carbon/human/species/skeleton/npc/ambush = 10,
-				/mob/living/carbon/human/species/human/northern/highwayman/ambush = 5,
-				/mob/living/simple_animal/hostile/retaliate/rogue/direbear = 5,
-				/mob/living/simple_animal/hostile/retaliate/rogue/minotaur = 5,
-				/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob = 10)
+				/mob/living/carbon/human/species/moth/npc = 20,
+				/mob/living/carbon/human/species/anthromorphsmall/npc = 20,
+				/mob/living/carbon/human/species/human/northern/searaider/ambush = 10,
+				/mob/living/carbon/human/species/human/northern/searaider/archer/ambush = 5,
+				/mob/living/carbon/human/species/goblin/npc/ambush/sea = 15,
+				/mob/living/carbon/human/species/hobgoblin/npc/ambush = 10,
+				/mob/living/carbon/human/species/goblin/npc/archer/sea = 15,)
 	converted_type = /area/rogue/under/cavemaze
 	threat_region = THREAT_REGION_UNDERSEA
 
@@ -222,20 +239,10 @@
 	soundenv = 15
 	allow_extreme_weather = TRUE
 	ambush_mobs = list(
-				/mob/living/simple_animal/hostile/retaliate/rogue/wolf = 30,
-				/mob/living/simple_animal/hostile/retaliate/rogue/mole = 10,
-				/mob/living/simple_animal/hostile/retaliate/rogue/bobcat = 20,
-				/mob/living/simple_animal/hostile/retaliate/rogue/direbear = 15,
-				/mob/living/carbon/human/species/human/northern/searaider/ambush = 10,
-				/mob/living/carbon/human/species/human/northern/searaider/archer/ambush = 3,
-				/mob/living/carbon/human/species/human/northern/highwayman/ambush = 30,
-				/mob/living/carbon/human/species/orc/npc/footsoldier = 10,
-				/mob/living/carbon/human/species/orc/npc/archer = 3,
-				/mob/living/carbon/human/species/orc/npc/berserker = 10,
-				/mob/living/carbon/human/species/orc/npc/marauder = 10,
-				/mob/living/carbon/human/species/goblin/npc/ambush/sea = 40,
-				/mob/living/carbon/human/species/hobgoblin/npc/ambush = 12,
-				/mob/living/carbon/human/species/goblin/npc/archer/sea = 10)
+				/mob/living/carbon/human/species/tabaxi/npc/husk = 10,
+				/mob/living/carbon/human/species/dwarf/npc/husk = 10,
+				/mob/living/carbon/human/species/anthromorphsmall/npc/husk = 10,
+				/mob/living/carbon/human/species/moth/npc/husk = 10,)
 	first_time_text = "THE FROZEN SETTLEMENT"
 	converted_type = /area/rogue/indoors/shelter/woods
 	deathsight_message = "somewhere lost to the void"
@@ -385,6 +392,20 @@
 	deathsight_message = "a molten sea"
 	threat_region = THREAT_REGION_IRON_LAKE
 	area_sniff_message = "You smell sulfur and ash."
+
+/area/rogue/under/cave/dwarf_fortress/Entered(atom/movable/AM)
+	. = ..()
+	if(!ishuman(AM))
+		return
+	var/mob/living/carbon/human/guy = AM
+	guy.apply_status_effect(/datum/status_effect/debuff/intenseheat)
+
+/area/rogue/under/cave/dwarf_fortress/Exited(atom/movable/AM)
+	. = ..()
+	if(!ishuman(AM))
+		return
+	var/mob/living/carbon/human/guy = AM
+	guy.remove_status_effect(/datum/status_effect/debuff/intenseheat)
 
 /area/rogue/under/cave/salt_mines
 	name = "Gold Mines"
