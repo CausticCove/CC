@@ -28,7 +28,6 @@
 							/obj/structure/flora/roguegrass/maneater/real = 1,
 							/obj/effect/particle_effect/smoke/mistygrove = 6,
 							/mob/living/simple_animal/hostile/retaliate/rogue/fae/sprite = 0.05,
-							/mob/living/simple_animal/hostile/retaliate/rogue/fae/glimmerwing = 0.01,
 						)
 	spawnableTurfs = list(/turf/open/floor/rogue/dirt = 5, /turf/open/floor/rogue/dirt = 3)
 	allowed_areas = list(/area/rogue/under/mistygrove)
@@ -45,7 +44,6 @@
 							/obj/item/natural/rock = 2,
 							/obj/structure/leyline/normal/coast = 0.5,
 							/mob/living/simple_animal/hostile/retaliate/rogue/elemental/crawler = 0.15,
-							/mob/living/simple_animal/hostile/retaliate/rogue/elemental/warden = 0.05,
 						)
 	allowed_areas = list(/area/rogue/under/saltbasin)
 
@@ -109,14 +107,13 @@
 	clusterCheckFlags = CLUSTER_CHECK_NONE
 	allowed_turfs = list(/turf/open/floor/rogue/volcanic)
 	spawnableAtoms = list(/obj/structure/leyline/normal/decap = 0.25,
-							/obj/structure/roguerock = 1,
-							/obj/item/natural/rock = 1,
+							/obj/structure/roguerock = 2,
+							/obj/item/natural/rock = 2,
 							/obj/item/magic/obsidian = 1,
+							/obj/structure/voidstoneobelisk = 0.25,
 							/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp = 0.15,
-							/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound = 0.15,
 							/obj/structure/flora/roguetree/underworld = 0.1,
 						)
-	spawnableTurfs = list(/turf/open/lava = 45)
 	allowed_areas = list(/area/rogue/under/ironlake)
 
 /datum/mapGeneratorModule/frozendeath

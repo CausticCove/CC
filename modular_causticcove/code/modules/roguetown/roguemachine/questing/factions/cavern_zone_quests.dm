@@ -7,11 +7,8 @@
 	can_blockade = TRUE
 	category = FACTION_CAT_HUMANOID
 	mob_types = list(
-		/mob/living/carbon/human/species/tabaxi/npc = 70,
-		/mob/living/carbon/human/species/tabaxi/npc/archer = 15,
-		/mob/living/simple_animal/hostile/retaliate/rogue/wolf = 5,
-		/mob/living/simple_animal/hostile/retaliate/rogue/fox = 5,
-		/mob/living/simple_animal/hostile/retaliate/rogue/boar = 5,
+		/mob/living/carbon/human/species/tabaxi/npc = 30,
+		/mob/living/carbon/human/species/tabaxi/npc/archer = 10,
 	)
 	boss_mob_types = list(
 			/mob/living/carbon/human/species/tabaxi/npc/boss = 40,
@@ -26,10 +23,10 @@
 	can_blockade = TRUE
 	category = FACTION_CAT_HUMANOID
 	mob_types = list(
-		/mob/living/carbon/human/species/dwarf/mountain/npc = 10,
-		/mob/living/carbon/human/species/dwarf/mountain/npc/bronzedwarf = 10,
+		/mob/living/carbon/human/species/dwarf/mountain/npc = 30,
+		/mob/living/carbon/human/species/dwarf/mountain/npc/bronzedwarf = 5,
 		/mob/living/carbon/human/species/dwarf/mountain/npc/paalloy = 10,
-		/mob/living/carbon/human/species/dwarf/mountain/npc/copper = 10,
+		/mob/living/carbon/human/species/dwarf/mountain/npc/copper = 20,
 	)
 	boss_mob_types = list(
 			/mob/living/carbon/human/species/dwarf/mountain/npc/contractboss = 40,
@@ -47,9 +44,6 @@
 		/mob/living/carbon/human/species/moth/npc = 20,
 		/mob/living/carbon/human/species/anthromorphsmall/npc = 20,
 	)
-	boss_mob_types = list(
-			/mob/living/carbon/human/species/anthromorphsmall/npc/ringleader = 40,
-		)
 
 /datum/quest_faction/husks
 	id = QUEST_FACTION_HUSKS
@@ -63,5 +57,5 @@
 		/mob/living/carbon/human/species/tabaxi/npc/husk = 10,
 		/mob/living/carbon/human/species/dwarf/npc/husk = 10,
 		/mob/living/carbon/human/species/anthromorphsmall/npc/husk = 10,
-		/mob/living/carbon/human/species/moth/npc/husk = 10,
+		/mob/living/carbon/human/species/moth/npc/husk = 10
 	)
