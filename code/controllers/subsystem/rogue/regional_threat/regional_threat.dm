@@ -188,15 +188,15 @@ SUBSYSTEM_DEF(regionthreat)
 				_lowpop_tick = 750 * THREAT_LOWPOP_TICK_RATE,
 				_highpop_tick = 750 * THREAT_HIGHPOP_TICK_RATE,
 				_faction_weights = list(
-					QUEST_FACTION_STRAY_DEADITE = 12, //Mainly just some random undead and maybe a militiaman.
+					QUEST_FACTION_STRAY_DEADITE = 15,
 					QUEST_FACTION_MANHUNTERS = 6,
 					QUEST_FACTION_DUSTRUNNERS = 3,
 					QUEST_FACTION_DWARVEN_OUTLAWS = 1,
 					QUEST_FACTION_DROW = 1,
-					QUEST_FACTION_MOON_GOBLIN = 3,
+					QUEST_FACTION_MOON_GOBLIN = 5,
 					QUEST_FACTION_EARTH_ELEMENTAL = 1,
 				),
-				_tp_budget_multiplier = 2,
+				_tp_budget_multiplier = 1.5,
 				_delivery_reward_multiplier = 3.0,
 				_kill_target_floor = 3,
 				_evergreen_target = 1,
@@ -252,7 +252,7 @@ SUBSYSTEM_DEF(regionthreat)
 				_min_ambush = 800,
 				_max_ambush = 2400,
 				_fixed_ambush = FALSE,
-				_ambush_budget_pct = AMBUSH_BUDGET_PCT_SAFE_REGION,
+				_ambush_budget_pct = AMBUSH_BUDGET_PCT_REGULAR,
 				_lowpop_tick = 750 * THREAT_LOWPOP_TICK_RATE,
 				_highpop_tick = 750 * THREAT_HIGHPOP_TICK_RATE,
 				_faction_weights = list(
@@ -273,10 +273,10 @@ SUBSYSTEM_DEF(regionthreat)
 			new /datum/threat_region(
 				_region_name = THREAT_REGION_FROZEN_SETTLEMENT,
 				_latent_ambush = 600,
-				_min_ambush = 400,
-				_max_ambush = 1200,
+				_min_ambush = 800,
+				_max_ambush = 2400,
 				_fixed_ambush = FALSE,
-				_ambush_budget_pct = AMBUSH_BUDGET_PCT_SAFE_REGION,
+				_ambush_budget_pct = AMBUSH_BUDGET_PCT_REGULAR,
 				_lowpop_tick = 750 * THREAT_LOWPOP_TICK_RATE,
 				_highpop_tick = 750 * THREAT_HIGHPOP_TICK_RATE,
 				_faction_weights = list(
