@@ -71,9 +71,9 @@
 	if(prob(10))
 		head =  /obj/item/clothing/head/roguetown/helmet/heavy/sheriff/gold
 	else
-		head =  /obj/item/clothing/head/roguetown/helmet/heavy/knight
+		head =  /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/grinning
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/bronze
-	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/fluted
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/fluted/decorated
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
 	pants = /obj/item/clothing/under/roguetown/platelegs
