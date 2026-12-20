@@ -464,7 +464,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	deathsight_message = "a hidden dock"
-	threat_region = THREAT_REGION_MISTY_GROVE
+	threat_region = THREAT_REGION_UNDERSEA
 
 /area/rogue/under/cave/orc_harbour
 	name = "Hunting Outpost"
@@ -474,7 +474,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	deathsight_message = "a hidden dock"
-	threat_region = THREAT_REGION_MISTY_GROVE
+	threat_region = THREAT_REGION_SALT_BASIN
 
 /area/rogue/under/cave/potion_factory
 	name = "Hidden Academy"
@@ -486,12 +486,12 @@
 	deathsight_message = "a hidden place of forbidden knowledge"
 	threat_region = THREAT_REGION_MISTY_GROVE
 
-/area/rogue/outdoors/hero_summit
-	name = "Hero's Rise"
+/area/rogue/under/cave/frostguard
+	name = "Frostguard Tomb"
 	icon_state = "decap"
-	first_time_text = "Hero's Rise"
+	first_time_text = "Frostguard Tomb"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
-	deathsight_message = "a ravoxian training grounds"
-	threat_region = THREAT_REGION_MISTY_GROVE
+	deathsight_message = "a place of frozen souls"
+	threat_region = THREAT_REGION_INFESTED_CITY
