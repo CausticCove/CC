@@ -642,9 +642,11 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 			to_chat(user, span_warning("There is not enough stored entropic dust to create this. (30 required)"))
 			return
 		stored_value -= 30
+		var/obj/item/flashlight/flare/torch/lantern/fire = new /obj/item/flashlight/flare/torch/lantern/malchem
 		playsound(loc, 'sound/magic/swap.ogg', 100, TRUE, -2)
 		to_chat(user, span_notice("The draught condenses 30 entropic dust into a Malchem Fyre. (Remaining Value: [stored_value])"))
-		user.put_in_inactive_hand(/obj/item/flashlight/flare/torch/lantern/malchem)
+		user.put_in_inactive_hand(fire)
+		return
 
 	if(choice == "Morph Serum")
 		var/list/serums = list()
