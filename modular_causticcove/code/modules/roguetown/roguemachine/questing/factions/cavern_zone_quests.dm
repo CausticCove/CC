@@ -61,7 +61,6 @@
 	category = FACTION_CAT_HUMANOID
 	mob_types = list(
 		/mob/living/carbon/human/species/tabaxi/npc/husk = 10,
-		/mob/living/carbon/human/species/dwarf/npc/husk = 10,
 		/mob/living/carbon/human/species/anthromorphsmall/npc/husk = 10,
 		/mob/living/carbon/human/species/moth/npc/husk = 10
 	)

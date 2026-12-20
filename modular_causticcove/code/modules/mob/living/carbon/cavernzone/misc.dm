@@ -44,6 +44,7 @@
 	material_category = ARMOR_MAT_PLATE
 	body_parts_covered = FULL_HEAD
 	smeltresult = /obj/item/ingot/steelholy
+	color = "#ebf64d"
 	var/active_item
 
 /obj/item/clothing/head/roguetown/helmet/heavy/ravoxartifact/equipped(mob/living/carbon/human/user, slot)
