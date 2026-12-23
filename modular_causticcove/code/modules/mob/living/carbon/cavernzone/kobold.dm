@@ -199,3 +199,39 @@
 		ADD_TRAIT(src, TRAIT_TOXIMMUNE, TRAIT_GENERIC)
 		ADD_TRAIT(src, TRAIT_BLOODLOSS_IMMUNE, TRAIT_GENERIC)
 		beltr = /obj/item/storage/belt/rogue/pouch/kobold_loot
+
+/mob/living/carbon/human/species/kobold/npc/archer
+	kobold_outfit = /datum/outfit/job/roguetown/koboldArcherNpc
+
+/datum/outfit/job/roguetown/koboldArcherNpc/pre_equip(mob/living/carbon/human/H)
+	head =  /obj/item/clothing/head/roguetown/helmet/leather/advanced
+	neck = /obj/item/clothing/neck/roguetown/coif/padded
+	mask = /obj/item/clothing/mask/rogue/facemask/leather
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	pants = /obj/item/clothing/under/roguetown/trou/leather
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
+	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
+	var/loadout = rand(1,6)
+	switch(loadout)
+		if(1)
+			backl = /obj/item/quiver/randomfill/skeleton
+		if(2)
+			backl = /obj/item/quiver/randomfill/reaver
+		if(3)
+			backl = /obj/item/quiver/silver
+		if(4)
+			backl = /obj/item/quiver/bronzearrows
+		if(5)
+			backl = /obj/item/quiver/pyroarrows
+		if(6)
+			backl = /obj/item/quiver/poisonarrows
+
+	H.STASTR = 14
+	H.STASPD = 13
+	H.STACON = 12
+	H.STAWIL = 12
+	H.STAPER = 18
+	H.STAINT = 16
+	H.STALUC = 18

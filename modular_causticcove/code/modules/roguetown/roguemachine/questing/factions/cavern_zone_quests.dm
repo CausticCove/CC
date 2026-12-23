@@ -30,6 +30,7 @@
 		/mob/living/carbon/human/species/dwarf/mountain/npc/bronzedwarf = 10,
 		/mob/living/carbon/human/species/dwarf/mountain/npc/paalloy = 10,
 		/mob/living/carbon/human/species/dwarf/mountain/npc/copper = 10,
+		/mob/living/carbon/human/species/dwarf/mountain/npc/golden = 10,
 	)
 	boss_mob_types = list(
 			/mob/living/carbon/human/species/dwarf/mountain/npc/contractboss = 40,

@@ -54,13 +54,13 @@
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 
 /datum/outfit/job/roguetown/dwarf_npc/pre_equip(mob/living/carbon/human/H)
-	head =  /obj/item/clothing/head/roguetown/helmet/heavy/dwarven
+	head =  /obj/item/clothing/head/roguetown/helmet/heavy/barbute
 	neck = /obj/item/clothing/neck/roguetown/coif/padded
-	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/dwarven
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/iron
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
 	pants = /obj/item/clothing/under/roguetown/platelegs/iron
-	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/dwarven
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
 	gloves = /obj/item/clothing/gloves/roguetown/plate/dwarven
 	mask = /obj/item/clothing/mask/rogue/facemask/maille
 
@@ -227,20 +227,15 @@
 	var/loadout = rand(1,5)
 	switch(loadout)
 		if(1)
-			backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-			backl = /obj/item/quiver/bolt/npc
+			r_hand = /obj/item/rogueweapon/stoneaxe/handaxe/copper
 		if(2)
-			backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-			backl = /obj/item/quiver/bolt/paalloy
+			r_hand = /obj/item/rogueweapon/mace/cudgel/copper
 		if(3)
-			backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-			backl = /obj/item/quiver/bolt/holy
+			r_hand = /obj/item/rogueweapon/sword/short/messer/copper
 		if(4)
-			backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-			backl = /obj/item/quiver/bolt/pyro
+			r_hand = /obj/item/rogueweapon/spear/stone/copper
 		if(5)
-			backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-			backl = /obj/item/quiver/bolt/bronze
+			r_hand = /obj/item/rogueweapon/sword/long/rhomphaia/copper
 
 	H.STASTR = 14
 	H.STASPD = 10
@@ -300,16 +295,74 @@
 		if(2)
 			r_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge/malum
 
+/mob/living/carbon/human/species/dwarf/mountain/npc/golden
+	ai_controller = /datum/ai_controller/human_npc/archer
+	dwarf_outfit = /datum/outfit/job/roguetown/goldendwarf_npc
+
+/datum/outfit/job/roguetown/goldendwarf_npc/pre_equip(mob/living/carbon/human/H)
+	head =  /obj/item/clothing/head/roguetown/helmet/heavy/knight/gold
+	neck = /obj/item/clothing/neck/roguetown/gorget/gold
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/gold
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/gold
+	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/paalloy
+	pants = /obj/item/clothing/under/roguetown/platelegs/paalloy
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/gold
+	gloves = /obj/item/clothing/gloves/roguetown/plate/paalloy
+	mask = /obj/item/clothing/mask/rogue/facemask/goldmask
+	cloak = /obj/item/clothing/cloak/tabard/devotee/malum
+	id = /obj/item/clothing/neck/roguetown/psicross/malum
+	var/loadout = rand(1,5)
+	switch(loadout)
+		if(1)
+			backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
+			backl = /obj/item/quiver/bolt/npc
+		if(2)
+			backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
+			backl = /obj/item/quiver/bolt/paalloy
+		if(3)
+			backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
+			backl = /obj/item/quiver/bolt/holy
+		if(4)
+			backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
+			backl = /obj/item/quiver/bolt/pyro
+		if(5)
+			backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
+			backl = /obj/item/quiver/bolt/bronze
+
+	H.STASTR = 14
+	H.STASPD = 10
+	H.STACON = 16
+	H.STAWIL = 16
+	H.STAPER = 14
+
+	H.STAINT = 16
+
+	H.adjust_skillrank(/datum/skill/combat/staves, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/arcyne, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/polearms, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/crossbows, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/bows, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/maces, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/axes, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/wrestling, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/unarmed, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/misc/athletics, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/swords, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/shields, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/knives, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/misc/climbing, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/misc/swimming, 5, TRUE)
+
 /mob/living/carbon/human/species/dwarf/mountain/npc/contractboss
 	dwarf_outfit = /datum/outfit/job/roguetown/contractboss_dwarf_npc
 
 /datum/outfit/job/roguetown/contractboss_dwarf_npc/pre_equip(mob/living/carbon/human/H)
-	head =  /obj/item/clothing/head/roguetown/helmet/heavy/volfplate
+	head =  /obj/item/clothing/head/roguetown/helmet/heavy/dwarven
 	neck = /obj/item/clothing/neck/roguetown/coif/padded
-	armor = /obj/item/clothing/suit/roguetown/armor/plate/scale
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/dwarven
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
-	pants = /obj/item/clothing/under/roguetown/platelegs
+	pants = /obj/item/clothing/under/roguetown/platelegs/iron
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/dwarven
 	gloves = /obj/item/clothing/gloves/roguetown/plate/dwarven
 	mask = /obj/item/clothing/mask/rogue/facemask/steel

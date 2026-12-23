@@ -104,11 +104,11 @@
 			/obj/item/rogueweapon/contraption/linker/mace/big/master
 
 	H.STASTR = 13
-	H.STASPD = 8
+	H.STASPD = 10
 	H.STACON = 13
 	H.STAWIL = 13
 	H.STAPER = 10
-	H.STAINT = 14
+	H.STAINT = 16
 
 
 	H.adjust_skillrank(/datum/skill/combat/staves, 4, TRUE)
@@ -176,7 +176,7 @@
 			r_hand = /obj/item/rogueweapon/sword/long/psysword
 
 	H.STASTR = 16
-	H.STASPD = 8
+	H.STASPD = 10
 	H.STACON = 16
 	H.STAWIL = 18
 	H.STAPER = 18

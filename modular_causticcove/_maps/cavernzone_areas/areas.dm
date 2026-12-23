@@ -177,6 +177,7 @@
 				/mob/living/carbon/human/species/dwarf/mountain/npc/bronzedwarf = 10,
 				/mob/living/carbon/human/species/dwarf/mountain/npc = 20,
 				/mob/living/carbon/human/species/dwarf/mountain/npc/paalloy= 10,
+				/mob/living/carbon/human/species/dwarf/mountain/npc/golden = 10,
 				/mob/living/simple_animal/hostile/retaliate/rogue/infernal/fiend = 15,
 				/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound = 10,
 				/mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher = 5,
@@ -494,4 +495,14 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	deathsight_message = "a place of frozen souls"
+	threat_region = THREAT_REGION_INFESTED_CITY
+
+/area/rogue/under/cave/stolenflamedungeon
+	name = "Palace Of The Holy Flame"
+	icon_state = "decap"
+	first_time_text = "Palace Of The Holy Flame"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	deathsight_message = "a place of stolen fire"
 	threat_region = THREAT_REGION_INFESTED_CITY
