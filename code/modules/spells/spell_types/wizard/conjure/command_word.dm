@@ -27,8 +27,8 @@
 
 	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	var/current_mode = 1
-	var/list/modes = list()
+	current_mode = 1
+	modes = list()
 	var/command_range = 12
 	var/focusing = FALSE
 

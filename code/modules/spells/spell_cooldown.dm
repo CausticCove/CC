@@ -73,6 +73,8 @@
 	var/requires_aspect_access = FALSE
 	/// Visual impact intensity for on-hit effects. See SPELL_IMPACT defines.
 	var/spell_impact_intensity = SPELL_IMPACT_NONE
+	/// Whether a guard deflecting this spell's non-projectile effect will expose the caster or not
+	var/expose_caster_on_deflect = TRUE
 	/// If true, the spell can be refunded. Set by learnspell when learned.
 	var/refundable = FALSE
 	/// Aspect type path this spell was granted by, if any. Used by the aspect picker
@@ -237,6 +239,13 @@
 
 	/// A parent variable to store devotion cost. -- Kuan's Note: This is kinda needed if we want to shift Miracles from proc_holder to spell/cooldown
 	var/devotion_cost = null
+
+	/// Modes: from 1 to the length of modes.
+	var/current_mode = 1
+	/// Spell modes: list of lists. Each entry is a list of properties for a mode, the only mandatory ones are 'tag' which controls the maptext overlaid on the spell button, and 'name' which is printed to chat. Plenty of other supported properties, see apply_mode.
+	var/modes
+	/// Default maptext_x for the mode text. Generally, 2 is good for 4-5 character modes and 5 is good for 3-character modes. So you can set it per mode, or if they're all the same, just change this variable.
+	var/default_maptext_x = 2
 
 /datum/action/cooldown/spell/New(Target)
 	. = ..()
@@ -1849,14 +1858,17 @@
 	if(source)
 		source.click_intercept_time = 0
 
-/datum/action/cooldown/spell/proc/spell_guard_check(mob/living/target, no_message = FALSE, mob/living/attacker)
+/// punish_caster overrides expose_caster_on_deflect for one call, for spells that mix a direct strike with a telegraphed zone.
+/datum/action/cooldown/spell/proc/spell_guard_check(mob/living/target, no_message = FALSE, mob/living/attacker, punish_caster)
 	if(!isliving(target))
 		return FALSE
 	if(target == owner)
 		return FALSE
 	if(isnull(attacker))
 		attacker = owner
-	return target.guard_deflect_spell(name, no_message, attacker)
+	if(isnull(punish_caster))
+		punish_caster = expose_caster_on_deflect
+	return target.guard_deflect_spell(name, no_message, attacker, punish_caster)
 
 /datum/action/cooldown/spell/proc/signal_cancel()
 	SIGNAL_HANDLER

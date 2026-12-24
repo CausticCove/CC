@@ -504,9 +504,9 @@
 	spell_impact_intensity = SPELL_IMPACT_MEDIUM
 	spell_requirements = SPELL_REQUIRES_HUMAN
 
-	var/current_mode = 1
+	current_mode = 1
 
-	var/list/modes = list(
+	modes = list(
 		list(
 			"name" = "Beam",
 			"tag" = "BEAM",

@@ -54,8 +54,8 @@
 	var/summons_per_cast = 1
 	var/summon_replace_mode = CONJURE_SUMMON_GROUP
 	var/list/conjured_mobs = list()
-	var/current_mode = 1
-	var/list/modes = list()
+	current_mode = 1
+	modes = list()
 	var/summon_noun = "servant"
 	var/recoil_energy_floor = 200
 	var/recoil_severity = CONJURE_RECOIL_FULL
