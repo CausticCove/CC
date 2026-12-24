@@ -37,7 +37,7 @@
 	charge_required = TRUE
 	weapon_cast_penalized = TRUE
 	charge_time = CHARGETIME_MAJOR
-	charge_swingdelay_type = SWINGDELAY_CANCEL
+	charge_swingdelay_type = SWINGDELAY_PENALTY
 	charge_slowdown = CHARGING_SLOWDOWN_MEDIUM
 	charge_sound = 'sound/magic/charging_fire.ogg'
 	cooldown_time = SPELL_COOLDOWN_BIG_WHOOPER
@@ -55,7 +55,9 @@
 	exp_light = -1
 	exp_flash = 0
 	exp_fire = 0
-	damage = FIREBALL_DAMAGE
+	damage = SPELL_DMG(FIREBALL_DAMAGE)
+	intdamfactor = SPELL_INTDAM(1)
+	spell_damage_scaled = TRUE
 	damage_type = BURN
 	woundclass = BCLASS_BURN
 	nodamage = FALSE
@@ -65,7 +67,7 @@
 	/// Radius for AOE arcyne_strike blast around impact point. 0 = no AOE.
 	var/arcyne_aoe_radius = 1
 	/// Flat AOE damage dealt by arcyne_strike around the impact point.
-	var/arcyne_aoe_damage = FIREBALL_AOE_DAMAGE
+	var/arcyne_aoe_damage = SPELL_DMG(FIREBALL_AOE_DAMAGE)
 	/// Structural damage dealt to structures/walls in AOE radius. 0 = none.
 	var/structural_damage = 60
 	/// Radius for structural damage. Uses arcyne_aoe_radius if not set.
@@ -75,6 +77,9 @@
 /obj/projectile/magic/aoe/fireball/rogue/arc
 	name = "arced fireball"
 	arcshot = TRUE
+
+/obj/projectile/magic/aoe/fireball/rogue/get_blast_radius()
+	return arcyne_aoe_radius
 
 /obj/projectile/magic/aoe/fireball/rogue/on_hit(target, blocked = FALSE)
 	..()
@@ -112,20 +117,21 @@
 					continue
 				if(L.anti_magic_check())
 					continue
-				if(L.guard_deflect_spell("Fireball", TRUE, caster))
+				if(L.guard_deflect_spell("Fireball", TRUE, caster, punish_caster = FALSE))
 					continue
-				arcyne_strike(caster, L, null, aoe_damage, BODY_ZONE_CHEST, \
+				if(arcyne_strike(caster, L, null, aoe_damage, BODY_ZONE_CHEST, \
 					BCLASS_BURN, spell_name = "Fireball (Blast)", \
 					allow_shield_check = TRUE, damage_type = BURN, \
-					skip_animation = TRUE)
+					skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					continue
 				apply_scorch_stack(L, 1)
 				L.apply_status_effect(/datum/status_effect/debuff/vulnerable, WYRMFIRE_VULNERABLE_DURATION)
-				L.Slowdown(1)
+				L.apply_slowdown(1 SECONDS)
 
 	if(arcyne_aoe_radius > 0)
 		var/struct_radius = structural_damage_radius ? structural_damage_radius : arcyne_aoe_radius
 		for(var/turf/T in range(struct_radius, epicenter))
-			T.fire_act()
+			T.fire_act(maxlevel = 1)
 			for(var/atom/A in T)
 				if(ismob(A))
 					continue
@@ -143,67 +149,34 @@
 /datum/action/cooldown/spell/projectile/fireball/barrage
 	name = "Wyrmfire"
 	desc = "Loose a devastating barrage of fire. Every strikes leave its victim Vulnerable. Toggle firing mode (Shift+G) to switch:\n\
-	Fireball: Direct fire for 90 damage and 50 area damage around the target.\n\
-	Artillery Fireball: Arced bombardment with heavy structural damage and smoke for 80 damage and 50 area damage.\n\
-	Pillar of Flame: Ground-target a delayed eruption dealing 110 damage across a 3x3 after a short warning, leaving a lingering curtain of flame across the whole area.\n\
+	Fireball: Direct fire for 72 damage and 40 area damage around the target.\n\
+	Artillery Fireball: Arced bombardment with heavy structural damage and smoke for 64 damage and 40 area damage.\n\
+	Pillar of Flame: Ground-target a delayed eruption dealing 88 damage across a 3x3 after a short warning, leaving a lingering curtain of flame across the whole area.\n\
 	Fire spells apply scorched effects - at 4 scorched, an armor piercing wound is applied to the head or chest: whichever you are aiming at, and randomly if aiming elsewhere."
 	charge_swingdelay_type = SWINGDELAY_PENALTY
-	current_mode = 1
 	modes = list(
-		list("name" = "Fireball", "tag" = "BALL", "proj" = /obj/projectile/magic/aoe/fireball/rogue, "proj_arc" = /obj/projectile/magic/aoe/fireball/rogue/arc, "arc" = FALSE, "icon" = "fireball", "cost" = SPELLCOST_MAJOR_PROJECTILE, "cooldown" = 16 SECONDS, "charge" = CHARGETIME_MAJOR, "slowdown" = CHARGING_SLOWDOWN_MEDIUM, "sound" = 'sound/magic/fireball.ogg', "invocation" = "Sphaera Ignis!"),
-		list("name" = "Artillery Fireball", "tag" = "ARTY", "proj" = /obj/projectile/magic/aoe/fireball/rogue/artillery, "proj_arc" = /obj/projectile/magic/aoe/fireball/rogue/artillery/arc, "arc" = TRUE, "icon" = "fireball_artillery", "cost" = SPELLCOST_MAJOR_PROJECTILE, "cooldown" = 16 SECONDS, "charge" = CHARGETIME_HEAVY, "slowdown" = CHARGING_SLOWDOWN_HEAVY, "sound" = 'sound/magic/fireball.ogg', "invocation" = "Ignis Sphaera Bombardae!"),
-		list("name" = "Pillar of Flame", "tag" = "PILR", "proj" = /obj/projectile/magic/aoe/fireball/rogue, "proj_arc" = /obj/projectile/magic/aoe/fireball/rogue/arc, "arc" = FALSE, "ground" = TRUE, "icon" = "fireball_greater", "cost" = SPELLCOST_MAJOR_PROJECTILE, "cooldown" = 16 SECONDS, "charge" = CHARGETIME_HEAVY, "slowdown" = CHARGING_SLOWDOWN_HEAVY, "sound" = 'sound/magic/fireball.ogg', "invocation" = "Flamma Vorax!"),
+		list("name" = "Fireball", "tag" = "BALL", "proj" = /obj/projectile/magic/aoe/fireball/rogue, "proj_arc" = /obj/projectile/magic/aoe/fireball/rogue/arc, "arc" = FALSE, "icon" = "fireball", "cost" = SPELLCOST_MAJOR_PROJECTILE, "cooldown" = 16 SECONDS, "charge" = CHARGETIME_MAJOR, "slowdown" = CHARGING_SLOWDOWN_MEDIUM, "sound" = 'sound/magic/fireball.ogg', "invocation" = "Sphaera Ignis!", "color" = "#ff8a3d"),
+		list("name" = "Artillery Fireball", "tag" = "ARTY", "proj" = /obj/projectile/magic/aoe/fireball/rogue/artillery, "proj_arc" = /obj/projectile/magic/aoe/fireball/rogue/artillery/arc, "arc" = TRUE, "icon" = "fireball_artillery", "cost" = SPELLCOST_MAJOR_PROJECTILE, "cooldown" = 16 SECONDS, "charge" = CHARGETIME_HEAVY, "slowdown" = CHARGING_SLOWDOWN_HEAVY, "sound" = 'sound/magic/fireball.ogg', "invocation" = "Ignis Sphaera Bombardae!", "color" = "#ff8a3d"),
+		list("name" = "Pillar of Flame", "tag" = "PILR", "proj" = /obj/projectile/magic/aoe/fireball/rogue, "proj_arc" = /obj/projectile/magic/aoe/fireball/rogue/arc, "arc" = FALSE, "ground" = TRUE, "icon" = "fireball_greater", "cost" = SPELLCOST_MAJOR_PROJECTILE, "cooldown" = 16 SECONDS, "charge" = CHARGETIME_HEAVY, "slowdown" = CHARGING_SLOWDOWN_HEAVY, "sound" = 'sound/magic/fireball.ogg', "invocation" = "Flamma Vorax!", "color" = "#ff8a3d"),
 	)
 	var/pillar_radius = 1
 	var/pillar_delay = 2 SECONDS
-	var/pillar_damage = PILLAR_OF_FLAME_DAMAGE
+	var/pillar_damage = SPELL_DMG(PILLAR_OF_FLAME_DAMAGE)
 
 /datum/action/cooldown/spell/projectile/fireball/barrage/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
 	for(var/i in stats.Copy())
 		if(findtext(i, "Damage:") || findtext(i, "Arc Mode"))
 			stats -= i
-	stats += span_info("Damage: Fireball [FIREBALL_DAMAGE] (+[FIREBALL_AOE_DAMAGE] splash) / Artillery [ARTILLERY_FIREBALL_DAMAGE] (+[ARTILLERY_FIREBALL_AOE_DAMAGE] splash) / Pillar of Flame [pillar_damage] (3x3)")
+	stats += span_info("Damage: Fireball [SPELL_DMG(FIREBALL_DAMAGE)] (+[SPELL_DMG(FIREBALL_AOE_DAMAGE)] splash) / Artillery [SPELL_DMG(ARTILLERY_FIREBALL_DAMAGE)] (+[SPELL_DMG(ARTILLERY_FIREBALL_AOE_DAMAGE)] splash) / Pillar of Flame [pillar_damage] (3x3)")
 	stats += span_info("Firing mode (Shift+G): Fireball (direct) / Artillery Fireball (lobbed bombardment) / Pillar of Flame (ground-target eruption).")
 	return stats
 
-/datum/action/cooldown/spell/projectile/fireball/barrage/Grant(mob/grant_to)
-	. = ..()
-	apply_mode(current_mode)
-
-/datum/action/cooldown/spell/projectile/fireball/barrage/proc/apply_mode(index)
-	var/list/mode = modes[index]
-	projectile_type = mode["proj"]
-	projectile_type_arc = mode["proj_arc"]
-	arc_mode = mode["arc"]
-	button_icon_state = mode["icon"]
-	primary_resource_cost = mode["cost"]
-	cooldown_time = mode["cooldown"]
-	charge_time = mode["charge"]
-	charge_slowdown = mode["slowdown"]
-	sound = mode["sound"]
-	invocations = list(mode["invocation"])
-	build_all_button_icons()
-	update_mode_maptext(mode["tag"])
-
-/datum/action/cooldown/spell/projectile/fireball/barrage/toggle_arc_mode(mob/user)
-	current_mode = (current_mode % length(modes)) + 1
-	apply_mode(current_mode)
+/datum/action/cooldown/spell/projectile/fireball/barrage/apply_mode()
+	..()
 	var/list/mode = modes[current_mode]
-	to_chat(user, span_notice("[name]: [mode["name"]] mode."))
-
-/datum/action/cooldown/spell/projectile/fireball/barrage/proc/update_mode_maptext(tag)
-	for(var/datum/hud/hud as anything in viewers)
-		var/atom/movable/screen/movable/action_button/B = viewers[hud]
-		var/atom/movable/screen/arc_maptext_holder/holder
-		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
-			holder = existing
-			break
-		if(!holder)
-			holder = new(B)
-			B.vis_contents.Add(holder)
-		holder.maptext = MAPTEXT(tag)
-		holder.color = "#ff8a3d"
+	var/obj/projectile/magic/aoe/fireball/rogue/ball = mode["proj"]
+	impact_radius = mode["ground"] ? pillar_radius : initial(ball.arcyne_aoe_radius)
 
 /datum/action/cooldown/spell/projectile/fireball/barrage/fire_projectile(atom/target)
 	if(!modes[current_mode]["ground"])
@@ -211,10 +184,11 @@
 	var/turf/epicenter = get_turf(target)
 	if(!epicenter)
 		return FALSE
-	for(var/turf/T in range(pillar_radius, epicenter))
+	var/list/pillar_turfs = get_impact_turfs(epicenter)
+	for(var/turf/T as anything in pillar_turfs)
 		new /obj/effect/temp_visual/telegraph/pillar/fadein(T, pillar_delay)
 	playsound(epicenter, 'sound/magic/charging_fire.ogg', 80, TRUE)
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(pillar_of_flame_erupt), epicenter, owner, pillar_radius, pillar_damage, owner.zone_selected), pillar_delay)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(pillar_of_flame_erupt), epicenter, owner, pillar_turfs, pillar_damage, owner.zone_selected), pillar_delay)
 	return TRUE
 
 /obj/effect/temp_visual/telegraph/pillar
@@ -232,16 +206,16 @@
 	duration = 1 SECONDS
 	layer = MASSIVE_OBJ_LAYER
 
-/proc/pillar_of_flame_erupt(turf/epicenter, mob/living/carbon/human/caster, radius, damage, aim_zone)
+/proc/pillar_of_flame_erupt(turf/epicenter, mob/living/carbon/human/caster, list/turfs, damage, aim_zone)
 	if(!epicenter)
 		return
 	new /obj/effect/temp_visual/explosion(epicenter)
 	new /obj/effect/temp_visual/fire_pillar(epicenter)
 	playsound(epicenter, pick('sound/misc/explode/incendiary (1).ogg', 'sound/misc/explode/incendiary (2).ogg'), 100, TRUE, 5)
-	for(var/turf/T in range(radius, epicenter))
+	for(var/turf/T as anything in turfs)
 		new /obj/effect/temp_visual/dragonfire(T)
-		new /obj/effect/curtain_fire(T, PILLAR_OF_FLAME_CURTAIN_LIFE, caster, aim_zone)
-		T.fire_act()
+		new /obj/effect/curtain_fire(T, PILLAR_OF_FLAME_CURTAIN_LIFE, caster, aim_zone, 1)
+		T.fire_act(maxlevel = 1)
 		for(var/atom/A in T)
 			A.fire_act()
 		for(var/mob/living/L in T)
@@ -249,26 +223,27 @@
 				continue
 			if(L.anti_magic_check())
 				continue
-			if(L.guard_deflect_spell("Pillar of Flame", TRUE, caster))
+			if(L.guard_deflect_spell("Pillar of Flame", TRUE, caster, punish_caster = FALSE))
 				continue
 			if(istype(caster) && !QDELETED(caster))
-				arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Pillar of Flame", damage_type = BURN, skip_animation = TRUE, exact_zone = TRUE)
+				if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Pillar of Flame", damage_type = BURN, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					continue
 			else
-				L.adjustFireLoss(damage)
+				L.adjustFireLoss(SPELL_DMG_VS(L, damage))
 			apply_scorch_stack(L, 2)
 			L.apply_status_effect(/datum/status_effect/debuff/vulnerable, WYRMFIRE_VULNERABLE_DURATION)
 
 /obj/projectile/magic/aoe/fireball/rogue/artillery
 	name = "artillery fireball"
-	damage = ARTILLERY_FIREBALL_DAMAGE
+	damage = SPELL_DMG(ARTILLERY_FIREBALL_DAMAGE)
 	arcyne_aoe_radius = 1
-	arcyne_aoe_damage = ARTILLERY_FIREBALL_AOE_DAMAGE
+	arcyne_aoe_damage = SPELL_DMG(ARTILLERY_FIREBALL_AOE_DAMAGE)
 	structural_damage = 300
 	structural_damage_radius = 1
 
 /obj/projectile/magic/aoe/fireball/rogue/artillery/arc
 	name = "arced artillery fireball"
-	damage = 60
+	damage = SPELL_DMG(60)
 	arcshot = TRUE
 
 /obj/projectile/magic/aoe/fireball/rogue/artillery/on_hit(target)
@@ -339,8 +314,8 @@
 	spell_impact_intensity = SPELL_IMPACT_HIGH
 
 	var/blast_radius = CATACLYSM_RADIUS
-	var/blast_damage = CATACLYSM_DAMAGE
-	displayed_damage = CATACLYSM_DAMAGE
+	var/blast_damage = SPELL_DMG(CATACLYSM_DAMAGE)
+	displayed_damage = SPELL_DMG(CATACLYSM_DAMAGE)
 	var/blast_structural = CATACLYSM_STRUCTURAL_DAMAGE
 	var/chant_time = 12 SECONDS
 	var/energy_requirement = 800
@@ -377,7 +352,7 @@
 	if(!istype(caster))
 		return FALSE
 	var/list/warnings = list()
-	for(var/turf/T in blast_turfs(epicenter))
+	for(var/turf/T as anything in get_impact_turfs(epicenter))
 		warnings += new /obj/effect/temp_visual/telegraph/pillar/fadein(T, chant_time)
 	playsound(get_turf(caster), 'sound/magic/charging_fire.ogg', 80, TRUE)
 	INVOKE_ASYNC(src, PROC_REF(perform_chant), caster, epicenter, warnings)
@@ -398,7 +373,7 @@
 	caster.visible_message(span_boldwarning("[caster] raises [caster.p_their()] arms skyward and begins a terrible incantation!"))
 	if(!do_after(caster, chant_time, needhand = FALSE))
 		if(!QDELETED(aim))
-			aim.End()
+			qdel(aim)
 		QDEL_LIST(warnings)
 		reset_spell_cooldown()
 		if(!QDELETED(caster))
@@ -407,7 +382,7 @@
 			caster.visible_message(span_warning("The flames gathering around [caster] scatter as [caster.p_their()] chant is cut short!"))
 		return
 	if(!QDELETED(aim))
-		aim.End()
+		qdel(aim)
 	caster.say("CONFLAGRATIO!!", forced = "spell", language = /datum/language/common)
 	erupt(caster, epicenter)
 
@@ -436,15 +411,15 @@
 		if(dist > max_shake_dist)
 			continue
 		shake_camera(M, 25, CLAMP(6 - (dist * 0.5), 1, 6))
-	var/list/hit = blast_turfs(epicenter)
+	var/list/hit = get_impact_turfs(epicenter)
 	for(var/turf/T in hit)
 		new /obj/effect/temp_visual/dragonfire(T)
 		new /obj/effect/temp_visual/fire(T)
 		if(prob(50))
 			new /obj/effect/temp_visual/explosion(T)
-		T.fire_act()
+		T.fire_act(maxlevel = 1)
 		if(prob(hotspot_chance))
-			new /obj/effect/curtain_fire(T, hotspot_life, caster)
+			new /obj/effect/curtain_fire(T, hotspot_life, caster, null, 1)
 		if(istype(T, /turf/closed/wall))
 			T.take_damage(blast_structural, BRUTE, "blunt", TRUE)
 		for(var/atom/A in T)
@@ -457,9 +432,10 @@
 			if(L.anti_magic_check())
 				continue
 			if(istype(caster) && !QDELETED(caster))
-				arcyne_strike(caster, L, null, blast_damage, BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Pyroclasm", damage_type = BURN, skip_animation = TRUE)
+				if(arcyne_strike(caster, L, null, blast_damage, BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Pyroclasm", damage_type = BURN, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					continue
 			else
-				L.adjustFireLoss(blast_damage)
+				L.adjustFireLoss(SPELL_DMG_VS(L, blast_damage))
 			apply_scorch_stack(L, 3)
 		for(var/obj/structure/damaged in T)
 			if(!istype(damaged, /obj/structure/flora/newbranch))
@@ -472,6 +448,10 @@
 		return
 	caster.energy_add(-caster.energy)
 	caster.stamina_add(caster.max_stamina)
+
+/datum/action/cooldown/spell/projectile/pyroclasm/get_impact_turfs(atom/center)
+	var/turf/epicenter = get_turf(center)
+	return epicenter ? blast_turfs(epicenter) : list()
 
 /datum/action/cooldown/spell/projectile/pyroclasm/proc/blast_turfs(turf/epicenter)
 	var/list/affected = list()

@@ -32,6 +32,8 @@
 
 	primary_resource_type = SPELL_COST_STAMINA
 	primary_resource_cost = SPELLCOST_CONJURE
+	secondary_resource_type = SPELL_COST_ENERGY
+	secondary_resource_cost = 300
 
 	invocation_type = INVOCATION_SHOUT
 
@@ -54,20 +56,16 @@
 	var/summons_per_cast = 1
 	var/summon_replace_mode = CONJURE_SUMMON_GROUP
 	var/list/conjured_mobs = list()
-	current_mode = 1
-	modes = list()
+	default_maptext_x = 5
 	var/summon_noun = "servant"
 	var/recoil_energy_floor = 200
 	var/recoil_severity = CONJURE_RECOIL_FULL
 	var/recoil_stamina_only = FALSE
+	var/overload_power = 1
 	var/reclaim_recoil = TRUE
 	var/reclaim_recoil_threshold = 0.25
 	var/leash_dist = 12 //Caustic Edit - Allow for changing the leash range dynamically!
 	var/is_phantasmal = TRUE //Caustic Edit - Also add in the option to turn off that color-glow!
-
-/datum/action/cooldown/spell/conjure_summon/Grant(mob/grant_to)
-	. = ..()
-	apply_mode()
 
 /datum/action/cooldown/spell/conjure_summon/Destroy()
 	for(var/mob/living/M in conjured_mobs.Copy())
@@ -76,7 +74,7 @@
 	conjured_mobs.Cut()
 	return ..()
 
-/datum/action/cooldown/spell/conjure_summon/toggle_alt_mode(mob/user)
+/datum/action/cooldown/spell/conjure_summon/toggle_alt_mode(mob/user) // we have unique logic here that's not in any other mode switch spell. don't call parent
 	if(length(modes) < 2)
 		return
 	var/next = current_mode
@@ -85,8 +83,9 @@
 		if(mode_available(next, user))
 			break
 	current_mode = next
-	apply_mode()
 	to_chat(user, span_notice("[name]: [modes[current_mode]["name"]]."))
+	apply_mode()
+	update_mode_maptext()
 	return TRUE
 
 /datum/action/cooldown/spell/conjure_summon/proc/mode_available(index, mob/user)
@@ -95,35 +94,10 @@
 		return TRUE
 	return get_summon_tier(user) >= req
 
-/datum/action/cooldown/spell/conjure_summon/proc/apply_mode()
-	if(!length(modes))
-		return
-	var/list/mode = modes[current_mode]
-	if(mode["invocation"])
-		invocations = list(mode["invocation"])
-	update_mode_maptext()
-
-/datum/action/cooldown/spell/conjure_summon/proc/update_mode_maptext()
-	if(!length(modes))
-		return
-	var/list/mode = modes[current_mode]
-	for(var/datum/hud/hud as anything in viewers)
-		var/atom/movable/screen/movable/action_button/B = viewers[hud]
-		var/atom/movable/screen/arc_maptext_holder/holder
-		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
-			holder = existing
-			break
-		if(!holder)
-			holder = new(B)
-			B.vis_contents.Add(holder)
-		holder.maptext = MAPTEXT(mode["tag"])
-		holder.maptext_x = 5
-		holder.color = mode["color"]
-
 /datum/action/cooldown/spell/conjure_summon/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
 	if(length(modes))
-		stats += span_info("Mode (toggle with Shift+G): [modes[current_mode]["name"]]. You may maintain [max_summons] [summon_noun][max_summons > 1 ? "s" : ""] at a time; recasting at capacity [summon_replace_mode == CONJURE_SUMMON_SINGLES ? "unbind the oldest summon to make room" : "re-summons"][reclaim_recoil ? ", reclaiming a wounded summon recoils upon you" : ""]. Losing one to death recoils violently upon you. Dismiss Conjuration will charge a partial recoil the more hurt the summon is.")
+		stats += span_info("Mode (toggle with Shift+G): [modes[current_mode]["name"]]. You may maintain [max_summons] [summon_noun][max_summons > 1 ? "s" : ""] at a time; recasting at capacity [summon_replace_mode == CONJURE_SUMMON_SINGLES ? "unbind the oldest summon to make room" : "re-summons"][reclaim_recoil ? ", reclaiming a wounded summon recoils upon you" : ""].[recoil_severity == CONJURE_RECOIL_LIGHT ? "" : " Losing one to death recoils violently upon you. Dismiss Conjuration will charge a partial recoil the more hurt the summon is."]")
 	return stats
 
 /datum/action/cooldown/spell/conjure_summon/can_cast_spell(feedback = TRUE)
@@ -180,7 +154,7 @@
 	for(var/mob/living/summoned in all_summoned)
 		conjured_mobs += summoned
 		RegisterSignal(summoned, COMSIG_QDELETING, PROC_REF(remove_conjure))
-		summoned.AddComponent(/datum/component/conjured_minion, user, recoil_energy_floor, recoil_severity, recoil_stamina_only, leash_dist, is_phantasmal)
+		summoned.AddComponent(/datum/component/conjured_minion, user, recoil_severity, recoil_stamina_only, overload_power)
 		var/turf/landing = get_turf(summoned)
 		landing?.zFall(summoned)
 	return TRUE
@@ -214,15 +188,17 @@
 	if(scale <= 0)
 		to_chat(user, span_notice("My [summon_noun][count > 1 ? "s unravel" : " unravels"] painlessly."))
 		return
-	apply_conjure_recoil(user, recoil_energy_floor, recoil_severity, clamp(scale, 0, 1), FALSE, recoil_stamina_only)
+	apply_conjure_recoil(user, recoil_severity, clamp(scale, 0, 1), FALSE, recoil_stamina_only)
 
 /datum/action/cooldown/spell/conjure_summon/proc/dismiss_summons(list/mobs)
 	for(var/mob/living/M in mobs)
+		M.release_vore_contents(silent = TRUE) //OV Edit: Don't let summons send people to the shadow realm
 		dismiss_conjured_minion(M)
 
 /datum/action/cooldown/spell/conjure_summon/proc/remove_conjure(mob/living/summoned)
 	SIGNAL_HANDLER
 	conjured_mobs -= summoned
+	summoned.release_vore_contents(silent = TRUE) //OV Edit: Don't let summons send people to the shadow realm
 
 /mob/living/proc/conjure_damage_fraction()
 	if(maxHealth <= 0)
@@ -234,7 +210,7 @@
 		fraction += length(missing) * CONJURE_LIMB_LOSS_WEIGHT
 	return clamp(fraction, 0, 1)
 
-/proc/apply_conjure_recoil(mob/living/summoner, energy_floor = 200, severity = CONJURE_RECOIL_FULL, scale = 1, block = TRUE, stamina_only = FALSE)
+/proc/apply_conjure_recoil(mob/living/summoner, severity = CONJURE_RECOIL_FULL, scale = 1, block = TRUE, stamina_only = FALSE)
 	if(!istype(summoner))
 		return
 	scale = clamp(scale, 0, 1)
@@ -249,16 +225,13 @@
 		to_chat(summoner, span_warning("A jolt of pain stings me as my conjured servant falls."))
 		return
 
-	if(summoner.energy > energy_floor)
-		summoner.energy = max(energy_floor, summoner.energy - (summoner.energy - energy_floor) * scale)
-
 	var/list/base_stats
 	var/base_duration
 	if(severity == CONJURE_RECOIL_FULL)
-		base_stats = list(STATKEY_STR = -4, STATKEY_SPD = -4, STATKEY_CON = -4, STATKEY_WIL = -4, STATKEY_PER = -3, STATKEY_INT = -3)
-		base_duration = 3 MINUTES
+		base_stats = list(STATKEY_STR = -3, STATKEY_SPD = -2, STATKEY_CON = -3, STATKEY_PER = -2, STATKEY_INT = -2)
+		base_duration = 90 SECONDS
 	else
-		base_stats = list(STATKEY_STR = -2, STATKEY_CON = -2, STATKEY_WIL = -2)
+		base_stats = list(STATKEY_STR = -2, STATKEY_CON = -2)
 		base_duration = 45 SECONDS
 
 	if(block)
@@ -314,5 +287,5 @@
 
 /atom/movable/screen/alert/status_effect/debuff/conjure_backlash
 	name = "Conjurer's Backlash"
-	desc = "The unbinding of my conjured servant recoils upon me - the more grievously it was hurt, the deeper the toll. My body and focus are sapped until it passes."
+	desc = "The unbinding of my conjured servant recoils upon me. My body and focus are sapped until it passes."
 	icon_state = "debuff"

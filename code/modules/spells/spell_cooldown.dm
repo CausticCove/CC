@@ -132,6 +132,7 @@
 	var/self_cast_possible = TRUE
 	/// The casting range of our spell.
 	var/cast_range = 7
+	var/impact_radius
 	/// If TRUE, this spell may be cast at a target on a different Z-level. Defaults FALSE; only projectile spells opt in.
 	var/allow_cross_z = FALSE
 	/// Variable dictating if the spell will use turf based aim assist.
@@ -362,6 +363,7 @@
 	// TODO: COMSIG_MOB_EQUIPPED_ITEM doesn't exist in AP yet — need to port for garb/antimagic updates
 
 	// TODO: devotion/blood cost signal updates for button status
+	apply_mode() // does nothing on spells with no modes, required to initialize those that do have modes
 
 /datum/action/cooldown/spell/Remove(mob/living/remove_from)
 	UnregisterSignal(remove_from, list(
@@ -790,6 +792,23 @@
 			return FALSE
 
 	return TRUE
+
+/datum/action/cooldown/spell/proc/get_impact_turfs(atom/center)
+	. = list()
+	var/turf/epicenter = get_turf(center)
+	if(!epicenter || isnull(impact_radius))
+		return
+	for(var/turf/affected in range(impact_radius, epicenter))
+		. += affected
+
+/proc/get_visible_area_turfs(turf/center, radius)
+	. = list()
+	if(!center)
+		return
+	var/list/visible = get_hear(radius, center)
+	for(var/turf/T in range(radius, center))
+		if(T in visible)
+			. += T
 
 /**
  * Check if the target we're casting on is a valid target.
@@ -1939,6 +1958,45 @@
 		to_chat(user, span_notice("[name]: Fellowship Mode disabled."))
 	update_snap_maptext()
 	return TRUE
+	if(LAZYLEN(modes)) // spell with alt modes
+		current_mode = (current_mode % LAZYLEN(modes)) + 1
+		to_chat(user, span_notice("[name]: [modes[current_mode]["name"]] mode."))
+		apply_mode()
+		return TRUE
+	return FALSE // if it's neither, the keybind does nothing
+
+/datum/action/cooldown/spell/proc/update_mode_maptext()
+	for(var/datum/hud/hud as anything in viewers)
+		var/atom/movable/screen/movable/action_button/B = viewers[hud]
+		var/atom/movable/screen/arc_maptext_holder/holder
+		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
+			holder = existing
+			break
+		if(!holder)
+			holder = new(B)
+			B.vis_contents.Add(holder)
+		holder.maptext = MAPTEXT(modes[current_mode]["tag"])
+		holder.color = (modes[current_mode]["color"] || spell_color) // sane fallback
+		holder.maptext_x = (modes[current_mode]["maptext_x"] || holder.maptext_x)
+
+/// Called on mode change, and also on grant. Applies various properties from the modes alists; if you need more properties, either add them here (preferred) or override this if you're sure it's a one-time thing.
+/datum/action/cooldown/spell/proc/apply_mode()
+	SHOULD_CALL_PARENT(TRUE)
+	if(!LAZYLEN(modes))
+		return
+	var/list/mode = modes[current_mode]
+	if(mode["invocation"])
+		invocations = (islist(mode["invocation"]) ? mode["invocation"] : list(mode["invocation"]))
+	invocation_type = (mode["invocation_type"] || invocation_type)
+	button_icon_state = (mode["icon"] || button_icon_state)
+	primary_resource_cost = (mode["cost"] || primary_resource_cost)
+	cooldown_time = (mode["cooldown"] || cooldown_time)
+	charge_time = (mode["charge"] || charge_time)
+	charge_slowdown = (mode["slowdown"] || charge_slowdown)
+	sound = (mode["sound"] || sound)
+	build_all_button_icons()
+	update_mode_maptext()
+	return
 
 /datum/action/cooldown/spell/proc/get_snap_target(mob/living/clicker)
 	if(!clicker.current_fellowship)

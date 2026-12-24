@@ -165,6 +165,11 @@
 			playsound(user, 'sound/foley/Building-01.ogg', 100)
 	. = ..()
 
+/obj/item/rogueweapon/proc/get_special()
+	RETURN_TYPE(/datum/special_intent)
+	if(ispath(special))
+		special = new special()
+	return special
 
 /obj/item/rogueweapon/proc/replace_shaft(obj/item/shaft/S)
 	var/new_shaft
