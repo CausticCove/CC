@@ -110,6 +110,7 @@
 	var/damage = 10
 	/// Bonus damage vs simple animals. DO NOT EVER SET THIS OUTSIDE THE CROSSBOW / SLURBOW / STAKER AMMO FAMILY. It used to exists on nearly every projectile to get around simple animals being unfun. I don't see a way to make it "viable" in PVE without using this multiplier. DO NOT UNDER ANY CIRCUMSTANCES PROLIFERATE THIS.
 	var/npc_simple_damage_mult = 1
+	var/spell_damage_scaled = FALSE
 	var/damage_type = BRUTE //BRUTE, BURN, TOX, OXY, CLONE are the only things that should be in here
 	var/nodamage = FALSE //Determines if the projectile will skip any damage inflictions
 	var/flag = "piercing" //Defines what armor to use when it hits things. Setting this to "blunt" might result in unexpected behavior (i.e. knockout on hit, figure out the root causes and excise it)
@@ -482,6 +483,17 @@
 #undef QDEL_SELF
 #undef DO_NOT_QDEL
 #undef FORCE_QDEL
+
+/obj/projectile/proc/get_blast_radius()
+	return 0
+
+/obj/projectile/proc/landing_blast_turfs()
+	if(!arcshot || !isturf(original))
+		return null
+	var/blast_radius = get_blast_radius()
+	if(blast_radius <= 0)
+		return null
+	return RANGE_TURFS(blast_radius, original)
 
 /obj/projectile/proc/select_target(turf/T, atom/target)			//Select a target from a turf.
 	if((original in T) && can_hit_target(original, permutated, TRUE, TRUE))

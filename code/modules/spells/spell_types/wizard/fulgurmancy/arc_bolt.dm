@@ -28,7 +28,7 @@
 	charge_time = CHARGETIME_POKE
 	hold_drain = 1
 	charge_slowdown = CHARGING_SLOWDOWN_SMALL
-	charge_swingdelay_type = SWINGDELAY_PENALTY
+	charge_swingdelay_type = SWINGDELAY_NORMAL
 	charge_sound = 'sound/magic/charging.ogg'
 	cooldown_time = 6.5 SECONDS
 	attunement_school = ASPECT_NAME_FULGURMANCY
@@ -38,40 +38,21 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
-	var/current_mode = 1
-	var/list/modes = list(
+	modes = list(
 		list("name" = "Chain", "tag" = "CHAIN", "proj" = /obj/projectile/magic/arc_bolt, "invocation" = "Fulgur!"),
 		list("name" = "Focus", "tag" = "FOCUS", "proj" = /obj/projectile/magic/arc_bolt/single, "invocation" = "Fulgur Singularis!"),
 		list("name" = "Arc", "tag" = "ARC", "proj" = /obj/projectile/magic/arc_bolt/single/arc, "invocation" = "Fulgur Arcus!"),
 	)
 
-/datum/action/cooldown/spell/projectile/arc_bolt/Grant(mob/grant_to)
-	. = ..()
-	apply_mode(current_mode)
-
-/datum/action/cooldown/spell/projectile/arc_bolt/proc/apply_mode(index)
-	var/list/mode = modes[index]
-	projectile_type = mode["proj"]
-	invocations = list(mode["invocation"])
-	update_mode_maptext(mode["tag"])
-
-/datum/action/cooldown/spell/projectile/arc_bolt/toggle_arc_mode(mob/user)
-	current_mode = (current_mode % length(modes)) + 1
-	apply_mode(current_mode)
-	to_chat(user, span_notice("[name]: [modes[current_mode]["name"]] mode."))
-
-/datum/action/cooldown/spell/projectile/arc_bolt/proc/update_mode_maptext(tag)
-	for(var/datum/hud/hud as anything in viewers)
-		var/atom/movable/screen/movable/action_button/B = viewers[hud]
-		var/atom/movable/screen/arc_maptext_holder/holder
-		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
-			holder = existing
-			break
-		if(!holder)
-			holder = new(B)
-			B.vis_contents.Add(holder)
-		holder.maptext = MAPTEXT(tag)
-		holder.color = "#00ccff"
+/datum/action/cooldown/spell/projectile/arc_bolt/get_impact_turfs(atom/center)
+	. = list()
+	var/obj/projectile/magic/arc_bolt/bolt = projectile_type
+	var/turf/epicenter = get_turf(center)
+	if(!epicenter || !initial(bolt.arcs))
+		return
+	for(var/turf/T in view(ARC_BOLT_JUMP_RANGE, epicenter))
+		. += T
+	. -= get_turf(owner)
 
 /datum/action/cooldown/spell/projectile/arc_bolt/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
@@ -86,7 +67,9 @@
 	hitscan = TRUE
 	movement_type = UNSTOPPABLE
 	light_color = LIGHT_COLOR_WHITE
-	damage = 60
+	damage = SPELL_DMG(60)
+	intdamfactor = SPELL_INTDAM(1)
+	spell_damage_scaled = TRUE
 	max_range = MAGE_LONG_PROJ_RANGE
 	damage_type = BURN
 	woundclass = BCLASS_BURN
@@ -100,12 +83,12 @@
 
 /obj/projectile/magic/arc_bolt/single
 	name = "focused bolt"
-	damage = 60
+	damage = SPELL_DMG(60)
 	arcs = FALSE
 
 /obj/projectile/magic/arc_bolt/single/arc
 	name = "arced bolt"
-	damage = 45
+	damage = SPELL_DMG(45)
 	arcshot = TRUE
 
 
@@ -127,6 +110,9 @@
 				L.electrocute_act(1, src, 1, SHOCK_NOSTUN)
 				if(arcs)
 					arc_to_targets(L)
+/*	else if(isturf(target))
+		var/turf/T = target
+		T.fire_act(maxlevel = 1)*/
 	else if(isatom(target))
 		var/atom/A = target
 		A.fire_act()
@@ -172,12 +158,13 @@
 		return
 	var/actual_damage = arc_damage
 	var/mob/living/carbon/human/caster = firer
-	if(L.guard_deflect_spell("Arc Bolt", TRUE, caster))
+	if(L.guard_deflect_spell("Arc Bolt", TRUE, caster, punish_caster = FALSE))
 		return
 	if(istype(caster) && ishuman(L))
-		arcyne_strike(caster, L, null, actual_damage, def_zone, BCLASS_BURN, \
+		if(arcyne_strike(caster, L, null, actual_damage, def_zone, BCLASS_BURN, \
 			spell_name = "Arc Bolt", damage_type = BURN, \
-			skip_animation = TRUE)
+			skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+			return
 	else
 		L.electrocute_act(actual_damage, src, 1, SHOCK_NOSTUN)
 	L.electrocute_act(0, src, 1, SHOCK_NOSTUN|SHOCK_VISUAL_ONLY)

@@ -413,11 +413,13 @@
 			user.mind.AddSpell(new /datum/action/cooldown/spell/projectile/soulshot)
 
 /proc/grant_grenzel_option(mob/living/carbon/human/user) // unified proc because atm this is spread across like 5-6 places, uughhghghghgh
-	var/list/grenzel_options = list("Fire Strike", "Meteor Strike", "Form Hammer", "Conjure Doppelsoldner (Don't switch from Conjuration)")
+	var/list/grenzel_options = list("Nocfall", "Fire Strike", "Meteor Strike", "Form Hammer", "Conjure Doppelsoldner (Don't switch from Conjuration)")
 	var/grenzel_choice = tgui_input_list(user, "Choose your ultimate.", "Grenzel Ultimate", grenzel_options)
 	if(!grenzel_choice || !user.mind)
 		return
 	switch(grenzel_choice)
+		if("Nocfall")
+			user.mind.AddSpell(new /datum/action/cooldown/spell/nocfall)
 		if("Fire Strike")
 			user.mind.AddSpell(new /datum/action/cooldown/spell/fire_strike)
 		if("Meteor Strike")

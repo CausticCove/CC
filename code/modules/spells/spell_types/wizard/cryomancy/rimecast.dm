@@ -22,7 +22,7 @@
 	invocation_type = INVOCATION_SHOUT
 
 	charge_required = TRUE
-	charge_swingdelay_type = SWINGDELAY_CANCEL
+	charge_swingdelay_type = SWINGDELAY_PENALTY
 	weapon_cast_penalized = TRUE
 	charge_time = CHARGETIME_MAJOR
 	hold_drain = 1
@@ -35,40 +35,25 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
-	var/current_mode = 1
-	var/list/modes = list(
-		list("name" = "Ice Lance", "tag" = "LANCE", "proj" = /obj/projectile/magic/ice_lance, "sound" = 'sound/spellbooks/icicle.ogg', "invocation" = "Hasta Glaciei!"),
-		list("name" = "Ice Burst", "tag" = "BURST", "proj" = /obj/projectile/magic/ice_burst, "sound" = 'sound/spellbooks/crystal.ogg', "invocation" = "Glacies Frangor!"),
+	modes = list(
+		list("name" = "Ice Lance", "tag" = "LANCE", "proj" = /obj/projectile/magic/ice_lance, "sound" = 'sound/spellbooks/icicle.ogg', "color" = "#00ccff", "invocation" = "Hasta Glaciei!"),
+		list("name" = "Ice Burst", "tag" = "BURST", "proj" = /obj/projectile/magic/ice_burst, "sound" = 'sound/spellbooks/crystal.ogg', "color" = "#00ccff", "invocation" = "Glacies Frangor!"),
 	)
 
-/datum/action/cooldown/spell/projectile/rimecast/Grant(mob/grant_to)
-	. = ..()
-	apply_mode(current_mode)
-
-/datum/action/cooldown/spell/projectile/rimecast/proc/apply_mode(index)
-	var/list/mode = modes[index]
-	projectile_type = mode["proj"]
-	sound = mode["sound"]
-	invocations = list(mode["invocation"])
-	update_mode_maptext(mode["tag"])
-
-/datum/action/cooldown/spell/projectile/rimecast/toggle_arc_mode(mob/user)
-	current_mode = (current_mode % length(modes)) + 1
-	apply_mode(current_mode)
-	to_chat(user, span_notice("[name]: [modes[current_mode]["name"]] mode."))
-
-/datum/action/cooldown/spell/projectile/rimecast/proc/update_mode_maptext(tag)
-	for(var/datum/hud/hud as anything in viewers)
-		var/atom/movable/screen/movable/action_button/B = viewers[hud]
-		var/atom/movable/screen/arc_maptext_holder/holder
-		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
-			holder = existing
-			break
-		if(!holder)
-			holder = new(B)
-			B.vis_contents.Add(holder)
-		holder.maptext = MAPTEXT(tag)
-		holder.color = "#00ccff"
+/datum/action/cooldown/spell/projectile/rimecast/get_impact_turfs(atom/center)
+	. = list()
+	var/turf/start = get_turf(owner)
+	var/turf/epicenter = get_turf(center)
+	if(!start || !epicenter || start == epicenter)
+		return
+	var/obj/projectile/magic/ice_burst/burst = modes[current_mode]["proj"]
+	if(ispath(burst, /obj/projectile/magic/ice_burst))
+		for(var/turf/T in range(initial(burst.aoe_radius), epicenter))
+			. += T
+		return
+	epicenter = get_turf_in_angle(Get_Angle(start, epicenter), start, cast_range) || epicenter
+	. = getline(start, epicenter)
+	. -= start
 
 /datum/action/cooldown/spell/projectile/rimecast/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
@@ -79,7 +64,7 @@
 	name = "ice lance"
 	expose_caster_on_deflect = TRUE
 	icon_state = "u_laser"
-	damage = 90
+	damage = SPELL_DMG(90)
 	damage_type = BURN
 	woundclass = BCLASS_BURN
 	flag = "fire"
@@ -87,6 +72,8 @@
 	speed = MAGE_PROJ_MEDIUM
 	movement_type = UNSTOPPABLE
 	nodamage = FALSE
+	intdamfactor = SPELL_INTDAM(1)
+	spell_damage_scaled = TRUE
 	/// How many mob targets have been pierced
 	var/hits = 0
 	/// Max mob targets before the lance shatters
@@ -115,14 +102,12 @@
 			qdel(src)
 			return . || BULLET_ACT_HIT
 		return BULLET_ACT_FORCE_PIERCE
-	else if(isobj(target))
-		var/obj/O = target
-		O.extinguish()
+	else
+		if(isobj(target))
+			var/obj/O = target
+			O.extinguish()
 		var/turf/target_turf = get_turf(target)
-		var/obj/effect/hotspot/hotspot = (locate(/obj/effect/hotspot) in target_turf)
-		if(hotspot)
-			new /obj/effect/temp_visual/small_smoke(target_turf)
-			qdel(hotspot)
+		target_turf.quench()
 	qdel(src)
 	return . || BULLET_ACT_HIT
 
@@ -132,10 +117,12 @@
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "wipe"
 	speed = MAGE_PROJ_VERY_SLOW
-	damage = 90
+	damage = SPELL_DMG(90)
 	damage_type = BURN
 	woundclass = BCLASS_BURN
 	nodamage = FALSE
+	intdamfactor = SPELL_INTDAM(1)
+	spell_damage_scaled = TRUE
 	flag = "fire"
 	arcshot = TRUE
 	hitsound = 'sound/blank.ogg'
@@ -172,21 +159,19 @@
 			// Extinguish burning objects and hotspots in the blast radius
 			for(var/obj/O in T)
 				O.extinguish()
-			var/obj/effect/hotspot/hotspot = (locate(/obj/effect/hotspot) in T)
-			if(hotspot)
-				new /obj/effect/temp_visual/small_smoke(T)
-				qdel(hotspot)
+			T.quench()
 			for(var/mob/living/L in T)
 				if(L == direct_hit || L.stat == DEAD)
 					continue
 				if(L.anti_magic_check())
 					continue
-				if(L.guard_deflect_spell("Ice Burst", TRUE, caster))
+				if(L.guard_deflect_spell("Ice Burst", TRUE, caster, punish_caster = FALSE))
 					continue
-				arcyne_strike(caster, L, null, aoe_damage, BODY_ZONE_CHEST, \
+				if(arcyne_strike(caster, L, null, aoe_damage, BODY_ZONE_CHEST, \
 					BCLASS_BURN, spell_name = "Ice Burst (Shatter)", \
 					allow_shield_check = TRUE, damage_type = BURN, \
-					skip_animation = TRUE)
+					skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					continue
 				apply_frost_stack(L, 1)
 				new /obj/effect/temp_visual/spell_impact(get_turf(L), GLOW_COLOR_ICE, SPELL_IMPACT_MEDIUM)
 

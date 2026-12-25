@@ -27,49 +27,10 @@
 
 	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	var/current_mode = 1
-	var/list/modes = list()
+	default_maptext_x = 5
 	var/command_range = 12
 	var/focusing = FALSE
 
-/datum/action/cooldown/spell/command_word/Grant(mob/grant_to)
-	. = ..()
-	apply_mode(current_mode)
-
-/datum/action/cooldown/spell/command_word/proc/apply_mode(index)
-	if(!length(modes))
-		return
-	current_mode = index
-	var/list/mode = modes[index]
-	invocations = list(mode["invocation"])
-	cooldown_time = mode["cooldown"]
-	build_all_button_icons()
-	update_mode_maptext()
-
-/datum/action/cooldown/spell/command_word/toggle_alt_mode(mob/user)
-	if(length(modes) < 2)
-		return FALSE
-	apply_mode((current_mode % length(modes)) + 1)
-	if(user)
-		user.balloon_alert(user, modes[current_mode]["name"])
-	return TRUE
-
-/datum/action/cooldown/spell/command_word/proc/update_mode_maptext()
-	if(!length(modes))
-		return
-	var/list/mode = modes[current_mode]
-	for(var/datum/hud/hud as anything in viewers)
-		var/atom/movable/screen/movable/action_button/B = viewers[hud]
-		var/atom/movable/screen/arc_maptext_holder/holder
-		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
-			holder = existing
-			break
-		if(!holder)
-			holder = new(B)
-			B.vis_contents.Add(holder)
-		holder.maptext = MAPTEXT(mode["tag"])
-		holder.maptext_x = 5
-		holder.color = mode["color"]
 
 /datum/action/cooldown/spell/command_word/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
@@ -220,11 +181,12 @@
 	if(!istype(W) || !W.special)
 		return FALSE
 	summon.face_atom(target)
-	if(!W.special.check_reqs(summon, W))
+	var/datum/special_intent/spec = W.get_special()
+	if(!spec.check_reqs(summon, W))
 		return FALSE
-	if(!W.special.apply_cost(summon))
+	if(!spec.apply_cost(summon))
 		return FALSE
-	W.special.deploy(summon, W, target)
+	spec.deploy(summon, W, target)
 	return TRUE
 
 /datum/action/cooldown/spell/command_word/proc/summon_guard(mob/living/summon, atom/aim)
@@ -302,11 +264,8 @@
 	return TRUE
 
 /datum/action/cooldown/spell/command_word/proc/overload_scale(mob/living/summon)
-	if(istype(summon, /mob/living/carbon/human/species/dwarf/gnome/conjured_horde))
-		return 1/3
-	if(istype(summon, /mob/living/simple_animal/hostile/retaliate/rogue/primordial))
-		return 0.5
-	return 1
+	var/datum/component/conjured_minion/minion = summon.GetComponent(/datum/component/conjured_minion)
+	return minion ? minion.overload_power : 1
 
 /datum/action/cooldown/spell/command_word/proc/pick_overload_summon(list/summons, atom/cast_on)
 	if(isliving(cast_on) && (cast_on in summons))
@@ -325,7 +284,7 @@
 
 /datum/action/cooldown/spell/command_word/proc/summon_overload(mob/living/summon)
 	summon.do_jitter_animation(1000)
-	summon.Slowdown(3)
+	summon.Slowdown(CONJURE_OVERLOAD_WINDUP)
 	summon.balloon_alert_to_viewers("<font color='[GLOW_COLOR_FIRE]'>detonating! (-4 spd)</font>")
 	addtimer(CALLBACK(src, PROC_REF(do_overload), summon, overload_scale(summon)), CONJURE_OVERLOAD_WINDUP)
 	return TRUE
@@ -340,25 +299,26 @@
 	if(!istype(caster))
 		caster = null
 	var/zone = summon.zone_selected || BODY_ZONE_CHEST
-	var/damage = round(120 * scale)
+	var/damage = round(SPELL_DMG(120) * scale)
 	var/curtain_life = (scale >= 1) ? 8 SECONDS : 3 SECONDS
 	new /obj/effect/temp_visual/explosion(epicenter)
 	new /obj/effect/temp_visual/fire_pillar(epicenter)
 	playsound(epicenter, pick('sound/misc/explode/explosionclose (1).ogg', 'sound/misc/explode/explosionclose (2).ogg', 'sound/misc/explode/explosionclose (3).ogg'), 100, TRUE)
 	for(var/turf/T in range(1, epicenter))
 		new /obj/effect/temp_visual/dragonfire(T)
-		new /obj/effect/curtain_fire(T, curtain_life, caster)
+		new /obj/effect/curtain_fire(T, curtain_life, caster, null, 1)
 		for(var/mob/living/victim in T)
 			if(victim == summon || victim == caster || victim.stat == DEAD)
 				continue
 			if(summon.faction_check_mob(victim))
 				continue
-			if(victim.guard_deflect_spell("Overloaded", TRUE, caster))
+			if(victim.guard_deflect_spell("Overloaded", TRUE, caster, punish_caster = FALSE))
 				continue
 			if(caster && !QDELETED(caster))
-				arcyne_strike(caster, victim, null, damage, zone, BCLASS_BURN, spell_name = "Overloaded", damage_type = BURN, skip_animation = TRUE)
+				if(arcyne_strike(caster, victim, null, damage, zone, BCLASS_BURN, spell_name = "Overloaded", damage_type = BURN, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					continue
 			else
-				victim.adjustFireLoss(damage)
+				victim.adjustFireLoss(SPELL_DMG_VS(victim, damage))
 			apply_scorch_stack(victim, 2, zone)
 			victim.apply_status_effect(/datum/status_effect/debuff/exposed, 4 SECONDS)
 	summon.death()
