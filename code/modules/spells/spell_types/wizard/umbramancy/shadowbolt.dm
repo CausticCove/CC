@@ -50,16 +50,6 @@
 	stats += span_info("Firing mode (Shift+G): Shadow Bolt (direct) / Resonance (ground-target eruption).")
 	return stats
 
-/datum/action/cooldown/spell/projectile/shadow_bolt/Grant(mob/grant_to)
-	. = ..()
-
-/datum/action/cooldown/spell/projectile/shadow_bolt/apply_mode()
-	..()
-	var/list/mode = modes[current_mode]
-	projectile_type = mode["proj"]
-	invocations = list(mode["invocation"])
-	charge_time = mode["charge_time"]
-
 /datum/action/cooldown/spell/projectile/shadow_bolt/fire_projectile(atom/target)
 	if(!modes[current_mode]["ground"])
 		return ..()

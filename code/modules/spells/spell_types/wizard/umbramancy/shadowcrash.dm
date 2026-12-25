@@ -50,16 +50,6 @@
 	stats += span_info("Firing mode (Shift+G): Shadow Crash (lobbed bombardment) / Umbral Flow (ground-rolling eruption).")
 	return stats
 
-/datum/action/cooldown/spell/projectile/shadowcrash/Grant(mob/grant_to)
-	. = ..()
-
-/datum/action/cooldown/spell/projectile/shadowcrash/apply_mode()
-	..()
-	var/list/mode = modes[current_mode]
-	cooldown_time = mode["cooldown"]
-	button_icon_state = mode["icon"]
-	invocations = list(mode["invocation"])
-
 /datum/action/cooldown/spell/projectile/shadowcrash/fire_projectile(atom/target)
 	if(!modes[current_mode]["ground"])
 		return ..()

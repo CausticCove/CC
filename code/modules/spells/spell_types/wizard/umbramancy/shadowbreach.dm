@@ -45,16 +45,6 @@
 	return stats
 
 
-/datum/action/cooldown/spell/shadowbreach/Grant(mob/grant_to)
-	. = ..()
-	apply_mode(current_mode)
-
-/datum/action/cooldown/spell/shadowbreach/apply_mode(index)
-	..()
-	var/list/mode = modes[index]
-	invocations = list(mode["invocation"])
-	cooldown_time = mode["cooldown"]
-
 /datum/action/cooldown/spell/shadowbreach/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/H = owner
