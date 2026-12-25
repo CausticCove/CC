@@ -34,6 +34,11 @@
 #define FACTION_CAT_ELEMENTAL "elemental"
 //CC Edit - Graggarite Quest Faction
 #define FACTION_CAT_SPAWN "spawn"
+//CC Edit - Cavern Zone factions
+#define QUEST_FACTION_MANHUNTERS "manhunters"
+#define QUEST_FACTION_DWARVEN_OUTLAWS "dwarven_outlaws"
+#define QUEST_FACTION_DUSTRUNNERS "tunnelrobbers"
+#define QUEST_FACTION_HUSKS "husks"
 
 #define CRIME_TIER_PETTY 0
 #define CRIME_TIER_COMMON 1

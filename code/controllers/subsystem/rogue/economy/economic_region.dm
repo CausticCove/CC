@@ -587,6 +587,145 @@ GLOBAL_LIST_INIT(economic_regions, init_economic_regions())
 		TRADE_GOOD_CLAY = TG_DEMAND_CHEAP_RAW_MAT,
 	)
 
+//Cavern zone regions
+/datum/economic_region/mistygrove
+	region_id = TRADE_REGION_MISTY_GROVE_PLACEHOLDER
+	name = "Misty Grove" //Placeholder do update if you want.
+	subtitle = "Dendor's hidden paradise"
+	description = "Nothing is yet available on this location."
+	threat_region_id = THREAT_REGION_MISTY_GROVE
+	produces = list(
+		TRADE_GOOD_IRON_ORE = TG_SUPPLY_IRON,
+		TRADE_GOOD_COPPER_ORE = TG_SUPPLY_TIN_BRONZE,
+		TRADE_GOOD_TIN_ORE = TG_SUPPLY_TIN_BRONZE,
+		TRADE_GOOD_STONE = TG_SUPPLY_CHEAP_RAW_MAT,
+		TRADE_GOOD_COAL = TG_SUPPLY_IRON,
+		TRADE_GOOD_CINNABAR = TG_SUPPLY_PRECIOUS_METAL,
+		TRADE_GOOD_GOLD_ORE = TG_SUPPLY_PRECIOUS_METAL,
+		TRADE_GOOD_SALT = TG_SUPPLY_SALT,
+		TRADE_GOOD_GLASS_BATCH = TG_SUPPLY_GLASS,
+	)
+	demands = list(
+		TRADE_GOOD_GRAIN = TG_DEMAND_LOCAL_GRAIN,
+		TRADE_GOOD_MEAT = TG_DEMAND_MEAT_BULK,
+		TRADE_GOOD_CLOTH = TG_DEMAND_CLOTH,
+	)
+
+/datum/economic_region/saltbasin
+	region_id = TRADE_REGION_SALT_BASIN_PLACEHOLDER
+	name = "Salt Basin" //Placeholder do update if you want.
+	subtitle = "Fallen salt mines"
+	description = "Nothing is yet available on this location."
+	threat_region_id = THREAT_REGION_SALT_BASIN
+	produces = list(
+		TRADE_GOOD_IRON_ORE = TG_SUPPLY_IRON,
+		TRADE_GOOD_COPPER_ORE = TG_SUPPLY_TIN_BRONZE,
+		TRADE_GOOD_TIN_ORE = TG_SUPPLY_TIN_BRONZE,
+		TRADE_GOOD_STONE = TG_SUPPLY_CHEAP_RAW_MAT,
+		TRADE_GOOD_COAL = TG_SUPPLY_IRON,
+		TRADE_GOOD_CINNABAR = TG_SUPPLY_PRECIOUS_METAL,
+		TRADE_GOOD_GOLD_ORE = TG_SUPPLY_PRECIOUS_METAL,
+		TRADE_GOOD_SALT = TG_SUPPLY_SALT,
+		TRADE_GOOD_GLASS_BATCH = TG_SUPPLY_GLASS,
+	)
+	demands = list(
+		TRADE_GOOD_GRAIN = TG_DEMAND_LOCAL_GRAIN,
+		TRADE_GOOD_MEAT = TG_DEMAND_MEAT_BULK,
+		TRADE_GOOD_CLOTH = TG_DEMAND_CLOTH,
+	)
+
+/datum/economic_region/ironlake
+	region_id = TRADE_REGION_IRON_LAKE_PLACEHOLDER
+	name = "Iron Lake" //Placeholder do update if you want.
+	subtitle = "A sea of molten iron and slag"
+	description = "Nothing is yet available on this location."
+	threat_region_id = THREAT_REGION_IRON_LAKE
+	produces = list(
+		TRADE_GOOD_IRON_ORE = TG_SUPPLY_IRON,
+		TRADE_GOOD_COPPER_ORE = TG_SUPPLY_TIN_BRONZE,
+		TRADE_GOOD_TIN_ORE = TG_SUPPLY_TIN_BRONZE,
+		TRADE_GOOD_STONE = TG_SUPPLY_CHEAP_RAW_MAT,
+		TRADE_GOOD_COAL = TG_SUPPLY_IRON,
+		TRADE_GOOD_CINNABAR = TG_SUPPLY_PRECIOUS_METAL,
+		TRADE_GOOD_GOLD_ORE = TG_SUPPLY_PRECIOUS_METAL,
+		TRADE_GOOD_SALT = TG_SUPPLY_SALT,
+		TRADE_GOOD_GLASS_BATCH = TG_SUPPLY_GLASS,
+	)
+	demands = list(
+		TRADE_GOOD_GRAIN = TG_DEMAND_LOCAL_GRAIN,
+		TRADE_GOOD_MEAT = TG_DEMAND_MEAT_BULK,
+		TRADE_GOOD_CLOTH = TG_DEMAND_CLOTH,
+	)
+
+/datum/economic_region/undersea
+	region_id = TRADE_REGION_UNDERSEA_PLACEHOLDER
+	name = "Undersea" //Placeholder do update if you want.
+	subtitle = "Underground torrent"
+	description = "Nothing is yet available on this location."
+	threat_region_id = THREAT_REGION_UNDERSEA
+	produces = list(
+		TRADE_GOOD_IRON_ORE = TG_SUPPLY_IRON,
+		TRADE_GOOD_COPPER_ORE = TG_SUPPLY_TIN_BRONZE,
+		TRADE_GOOD_TIN_ORE = TG_SUPPLY_TIN_BRONZE,
+		TRADE_GOOD_STONE = TG_SUPPLY_CHEAP_RAW_MAT,
+		TRADE_GOOD_COAL = TG_SUPPLY_IRON,
+		TRADE_GOOD_CINNABAR = TG_SUPPLY_PRECIOUS_METAL,
+		TRADE_GOOD_GOLD_ORE = TG_SUPPLY_PRECIOUS_METAL,
+		TRADE_GOOD_SALT = TG_SUPPLY_SALT,
+		TRADE_GOOD_GLASS_BATCH = TG_SUPPLY_GLASS,
+	)
+	demands = list(
+		TRADE_GOOD_GRAIN = TG_DEMAND_LOCAL_GRAIN,
+		TRADE_GOOD_MEAT = TG_DEMAND_MEAT_BULK,
+		TRADE_GOOD_CLOTH = TG_DEMAND_CLOTH,
+	)
+
+/datum/economic_region/infestedcitadel
+	region_id = TRADE_REGION_INFESTED_CITY_PLACEHOLDER
+	name = "Infested Citadel" //Placeholder do update if you want.
+	subtitle = "A city claimed by invasive forgein flora"
+	description = "Nothing is yet available on this location."
+	threat_region_id = THREAT_REGION_INFESTED_CITY
+	produces = list(
+		TRADE_GOOD_IRON_ORE = TG_SUPPLY_IRON,
+		TRADE_GOOD_COPPER_ORE = TG_SUPPLY_TIN_BRONZE,
+		TRADE_GOOD_TIN_ORE = TG_SUPPLY_TIN_BRONZE,
+		TRADE_GOOD_STONE = TG_SUPPLY_CHEAP_RAW_MAT,
+		TRADE_GOOD_COAL = TG_SUPPLY_IRON,
+		TRADE_GOOD_CINNABAR = TG_SUPPLY_PRECIOUS_METAL,
+		TRADE_GOOD_GOLD_ORE = TG_SUPPLY_PRECIOUS_METAL,
+		TRADE_GOOD_SALT = TG_SUPPLY_SALT,
+		TRADE_GOOD_GLASS_BATCH = TG_SUPPLY_GLASS,
+	)
+	demands = list(
+		TRADE_GOOD_GRAIN = TG_DEMAND_LOCAL_GRAIN,
+		TRADE_GOOD_MEAT = TG_DEMAND_MEAT_BULK,
+		TRADE_GOOD_CLOTH = TG_DEMAND_CLOTH,
+	)
+
+/datum/economic_region/frozensettlement
+	region_id = TRADE_REGION_FROZEN_SETTLEMENT_PLACEHOLDER
+	name = "Frozen Settlement" //Placeholder do update if you want.
+	subtitle = "Frozen in time of long ago"
+	description = "Nothing is yet available on this location."
+	threat_region_id = THREAT_REGION_FROZEN_SETTLEMENT
+	produces = list(
+		TRADE_GOOD_IRON_ORE = TG_SUPPLY_IRON,
+		TRADE_GOOD_COPPER_ORE = TG_SUPPLY_TIN_BRONZE,
+		TRADE_GOOD_TIN_ORE = TG_SUPPLY_TIN_BRONZE,
+		TRADE_GOOD_STONE = TG_SUPPLY_CHEAP_RAW_MAT,
+		TRADE_GOOD_COAL = TG_SUPPLY_IRON,
+		TRADE_GOOD_CINNABAR = TG_SUPPLY_PRECIOUS_METAL,
+		TRADE_GOOD_GOLD_ORE = TG_SUPPLY_PRECIOUS_METAL,
+		TRADE_GOOD_SALT = TG_SUPPLY_SALT,
+		TRADE_GOOD_GLASS_BATCH = TG_SUPPLY_GLASS,
+	)
+	demands = list(
+		TRADE_GOOD_GRAIN = TG_DEMAND_LOCAL_GRAIN,
+		TRADE_GOOD_MEAT = TG_DEMAND_MEAT_BULK,
+		TRADE_GOOD_CLOTH = TG_DEMAND_CLOTH,
+	)
+
 /// Builds the AZURIA'S REGIONS section of the Lore Primer from the economic_region datums,
 /// so steward UI prose and primer prose stay in sync from a single source.
 /proc/build_regions_primer_html()
