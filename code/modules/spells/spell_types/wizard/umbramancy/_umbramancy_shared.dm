@@ -29,14 +29,12 @@
 		/datum/action/cooldown/spell/projectile/shadowcrash,
 		/datum/action/cooldown/spell/shadowbreach,
 		/datum/action/cooldown/spell/living_shadow,
+		/datum/action/cooldown/spell/wither,
 		/datum/action/cooldown/spell/darkvision,
 	)
 	variants = list(
 		"mastery" = list(
 			VARIANT_ADDITIVE = /datum/action/cooldown/spell/nitefall,
-		),
-		"gefechtsgelehrter" = list(
-			VARIANT_ADDITIVE = /datum/action/cooldown/spell/nocfall,
 		),
 	)
 
