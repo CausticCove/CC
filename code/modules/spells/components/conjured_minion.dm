@@ -127,11 +127,6 @@
 				relax_tether(M)
 			return
 	//Caustic Edit End
-	validate_combat_target(M, summoner)
-	if(summoner && !QDELETED(summoner) && summoner.z == M.z && get_dist(M, summoner) <= leash_range)
-		if(untether_strain > 0)
-			relax_tether(M)
-		return
 	strain_tether(M)
 
 /datum/component/conjured_minion/proc/validate_combat_target(mob/living/M, mob/living/summoner)
@@ -142,8 +137,8 @@
 	if(isnull(current))
 		return
 	if(!QDELETED(current) && !current.stat)
-				//Caustic Edit - Tweaking this to allow for being held/contained in things to not cause the summons to un-summon.
-		if(!summoner || QDELETED(summoner) || summoner.z != M.z)
+		//Caustic Edit - Tweaking this to allow for being held/contained in things to not cause the summons to un-summon.
+		if(!summoner || QDELETED(summoner))
 			return
 		var/turf/summoner_turf
 		var/turf/summon_turf
