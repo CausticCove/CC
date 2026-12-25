@@ -555,25 +555,6 @@
 	)
 
 
-/datum/action/cooldown/spell/projectile/matthios/gilded_flames/Grant(mob/grant_to)
-	. = ..()
-	apply_mode(current_mode)
-
-/datum/action/cooldown/spell/projectile/matthios/gilded_flames/proc/apply_mode(index)
-	var/list/mode = modes[index]
-	projectile_type = mode["proj"]
-	button_icon_state = mode["icon"]
-	primary_resource_cost = mode["primary_cost"]
-	secondary_resource_cost = mode["secondary_cost"]
-	charge_required = mode["charge"]
-	charge_time = mode["charge_time"]
-	charge_slowdown = mode["slowdown"]
-	charge_sound = mode["sound"]
-	self_cast_possible = mode["selfcast"]
-	invocations = list(mode["invocation"])
-	build_all_button_icons()
-	update_mode_maptext(mode["tag"])
-
 /datum/action/cooldown/spell/projectile/matthios/gilded_flames/toggle_arc_mode(mob/user)
 	current_mode = (current_mode % length(modes)) + 1
 	apply_mode(current_mode)
@@ -615,19 +596,6 @@
 	var/mob/living/carbon/human/H = target
 	H.apply_status_effect(/datum/status_effect/buff/gilded_ward, 5)
 	return TRUE
-
-/datum/action/cooldown/spell/projectile/matthios/gilded_flames/proc/update_mode_maptext(tag)
-	for(var/datum/hud/hud as anything in viewers)
-		var/atom/movable/screen/movable/action_button/B = viewers[hud]
-		var/atom/movable/screen/arc_maptext_holder/holder
-		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
-			holder = existing
-			break
-		if(!holder)
-			holder = new(B)
-			B.vis_contents.Add(holder)
-		holder.maptext = MAPTEXT(tag)
-		holder.color = "#ffd45a"
 
 ///////////////////
 // T3 - Equalize //

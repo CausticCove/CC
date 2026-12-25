@@ -48,7 +48,7 @@
 
 	if(!isnull(life))
 		src.life = life
-	
+
 	perform_exposure()
 	setDir(pick(GLOB.cardinals))
 	air_update_turf()
@@ -57,6 +57,15 @@
 /obj/effect/hotspot/proc/try_fire_act(atom/target, added, maxstacks)
 	SHOULD_CALL_PARENT(FALSE)
 	target.fire_act(added, maxstacks)
+
+/turf/proc/quench(hold)
+	var/obj/effect/hotspot/H = locate() in src
+	if(H)
+		new /obj/effect/temp_visual/small_smoke(src)
+		qdel(H)
+	if(hold)
+		. = burn_power
+		burn_power = 0
 
 /obj/effect/hotspot/proc/perform_exposure()
 
@@ -147,7 +156,7 @@
 	if(life <= 0)
 		qdel(src)
 		return
-		
+
 	perform_exposure()
 	return
 

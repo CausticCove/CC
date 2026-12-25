@@ -2,9 +2,9 @@
 
 /datum/component/conjured_minion
 	var/datum/weakref/summoner_ref
-	var/recoil_energy_floor = 200
 	var/recoil_severity = CONJURE_RECOIL_FULL
 	var/recoil_stamina_only = FALSE
+	var/overload_power = 1
 	var/dismissing = FALSE
 	var/leash_range = 12
 	var/next_leash_message = 0
@@ -13,24 +13,22 @@
 	var/untether_max = 10
 	var/tether_timer
 
-/datum/component/conjured_minion/Initialize(mob/living/summoner, energy_floor = 200, severity = CONJURE_RECOIL_FULL, stamina_only = FALSE, leash = 12, is_phantasmal = TRUE) //Caustic Edit - Allow for changing the leash distance! Default remains the same at 12.
+/datum/component/conjured_minion/Initialize(mob/living/summoner, severity = CONJURE_RECOIL_FULL, stamina_only = FALSE, overload = 1)
 	if(!isliving(parent))
 		return COMPONENT_INCOMPATIBLE
 	var/mob/living/minion = parent
 	minion.mark_contract_spawned()
 	summoner_ref = WEAKREF(summoner)
-	recoil_energy_floor = energy_floor
 	recoil_severity = severity
 	recoil_stamina_only = stamina_only
-	leash_range = leash //Caustic Edit - Allow for setting the Leash Range dynamically!
+	overload_power = overload
 	if(isliving(summoner))
 		summoner.add_summoned_minion(parent)
 	ADD_TRAIT(parent, TRAIT_CONJURED_SUMMON, REF(src))
 	RegisterSignal(parent, COMSIG_MOB_DEATH, PROC_REF(on_summon_death))
 	RegisterSignal(parent, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(check_leash))
 	if(ishuman(parent))
-		if(is_phantasmal) //Caustic Edit - Add in a check here to let spells toggle if they have that phantasmal look or not!
-			apply_phantasmal()
+		apply_phantasmal()
 		seal_organs()
 		RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
 	var/mob/living/M = parent
@@ -73,33 +71,22 @@
 	if(untether_strain > 0 || summoner.z != source.z || get_dist(source, summoner) > leash_range)
 		to_chat(summoner, span_warning("A dull ache echoes down the leyline - [source] has perished beyond the tether's reach."))
 		return
-	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(apply_conjure_recoil), summoner, recoil_energy_floor, recoil_severity, 1, TRUE, recoil_stamina_only)
+	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(apply_conjure_recoil), summoner, recoil_severity, 1, TRUE, recoil_stamina_only)
 
 /datum/component/conjured_minion/proc/check_leash(atom/movable/source, atom/newloc)
 	SIGNAL_HANDLER
 	var/mob/living/M = source
 	var/mob/living/summoner = summoner_ref?.resolve()
-	//Caustic Edit - Tweaking this to allow for being held/contained in things to not cause the summons to un-summon.
-	if(!summoner)
+	if(!summoner || summoner.z != source.z)
 		return
-	var/turf/summoner_turf
-	var/turf/summon_turf
-	if(summoner.z != source.z)
-		summoner_turf = get_turf(summoner)
-		summon_turf = get_turf(source)
-		if(summoner_turf.z != summon_turf.z)
-			return
 	var/datum/ai_controller/AC = M.ai_controller
 	if(AC && AC.blackboard[BB_TRAVEL_DESTINATION])
 		return
-	var/atom/comp_summoner = summoner_turf ? summoner_turf : summoner
-	var/atom/comp_summon = summon_turf ? summon_turf : source
-	var/newdist = get_dist(newloc, comp_summoner)
+	var/newdist = get_dist(newloc, summoner)
 	if(newdist <= leash_range)
 		return
-	if(newdist < get_dist(comp_summon, comp_summoner))
+	if(newdist < get_dist(source, summoner))
 		return
-	//Caustic Edit End
 	if(M.ckey && world.time > next_leash_message)
 		next_leash_message = world.time + 3 SECONDS
 		to_chat(M, span_warning("The tether binding you to your body stops you from moving further.."))
@@ -107,28 +94,14 @@
 
 /datum/component/conjured_minion/proc/check_tether()
 	var/mob/living/M = parent
-	if(QDELETED(M) || dismissing)
+	if(QDELETED(M) || dismissing || isbelly(M.loc) || istype(M.loc, /obj/item/holder)) //OV Edit: Let people eat/hold summons
 		return
 	var/mob/living/summoner = summoner_ref?.resolve()
-	//Caustic Edit - Tweaking this to allow for being held/contained in things to not cause the summons to un-summon.
-	if(!isbelly(M.loc) && !istype(M.loc, /obj/item/holder/micro)) //Probably no reason to validate combat target if they are held or contained in a belly?
-		validate_combat_target(M, summoner)
-	if(summoner && !QDELETED(summoner))
-		var/turf/summoner_turf
-		var/turf/summon_turf
-		if(summoner.z != M.z)
-			summoner_turf = get_turf(summoner)
-			summon_turf = get_turf(M)
-			if(summoner_turf.z != summon_turf.z)
-				strain_tether(M)
-
-		var/atom/comp_summoner = summoner_turf ? summoner_turf : summoner
-		var/atom/comp_summon = summon_turf ? summon_turf : M
-		if(get_dist(comp_summon, comp_summoner) <= leash_range)
-			if(untether_strain > 0)
-				relax_tether(M)
-			return
-	//Caustic Edit End
+	validate_combat_target(M, summoner)
+	if(summoner && !QDELETED(summoner) && summoner.z == M.z && get_dist(M, summoner) <= leash_range)
+		if(untether_strain > 0)
+			relax_tether(M)
+		return
 	strain_tether(M)
 
 /datum/component/conjured_minion/proc/validate_combat_target(mob/living/M, mob/living/summoner)
@@ -139,22 +112,10 @@
 	if(isnull(current))
 		return
 	if(!QDELETED(current) && !current.stat)
-		//Caustic Edit - Tweaking this to allow for being held/contained in things to not cause the summons to un-summon.
-		if(!summoner || QDELETED(summoner))
+		if(!summoner || QDELETED(summoner) || summoner.z != M.z)
 			return
-		var/turf/summoner_turf
-		var/turf/summon_turf
-		if(summoner.z != M.z)
-			summoner_turf = get_turf(summoner)
-			summon_turf = get_turf(M)
-			if(summoner_turf.z != summon_turf.z)
-				return
-
-		var/atom/comp_summoner = summoner_turf ? summoner_turf : summoner
-		//var/atom/comp_summon = summon_turf ? summon_turf : M
-		if(get_dist(current, comp_summoner) <= leash_range + 1)
+		if(get_dist(current, summoner) <= leash_range + 1)
 			return
-		//Caustic Edit End
 	AC.clear_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET)
 	if(AC.blackboard[BB_HIGHEST_THREAT_MOB] == current)
 		AC.clear_blackboard_key(BB_HIGHEST_THREAT_MOB)
@@ -197,7 +158,7 @@
 	M.alpha = 170
 	var/col = get_phantom_color()
 	M.add_atom_colour(soften_color(col, 0.55), FIXED_COLOUR_PRIORITY)
-	M.filters += filter(type = "drop_shadow", x = 0, y = 0, size = 2, offset = 0, color = col)
+	M.filters += filter(type = "drop_shadow", x = 0, y = 0, size = 2, offset = 0, color = col, name="conjureglow") //OV Edit: Add name so we can remove it
 
 /datum/component/conjured_minion/proc/soften_color(col, blend = 0.55)
 	var/list/parts = ReadRGB(col)
@@ -228,7 +189,7 @@
 	var/mob/living/summoner = summoner_ref?.resolve()
 
 	if(istype(parent, /mob/living/carbon/human/species/skeleton))
-		examine_list += span_notice("An unnatural skeleton, its form seems bound and reanimated by <font color='#940000'>avantyne strings</font>, and the will of a nearby magus.")
+		examine_list += span_notice("An unnatural skeleton, its form seems bound and reanimated by <font color='#7b0094'>enochian magicka</font>, to the will of a nearby magus.")
 		return
 
 	examine_list += span_notice("A phantasmal servant, bound to the will of [summoner ? summoner.real_name : "an unknown magus"].")

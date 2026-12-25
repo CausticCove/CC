@@ -126,12 +126,12 @@
 					continue
 				apply_scorch_stack(L, 1)
 				L.apply_status_effect(/datum/status_effect/debuff/vulnerable, WYRMFIRE_VULNERABLE_DURATION)
-				L.apply_slowdown(1 SECONDS)
+				L.Slowdown(1 SECONDS)
 
 	if(arcyne_aoe_radius > 0)
 		var/struct_radius = structural_damage_radius ? structural_damage_radius : arcyne_aoe_radius
 		for(var/turf/T in range(struct_radius, epicenter))
-			T.fire_act(maxlevel = 1)
+//			T.fire_act(maxlevel = 1)
 			for(var/atom/A in T)
 				if(ismob(A))
 					continue
@@ -215,7 +215,7 @@
 	for(var/turf/T as anything in turfs)
 		new /obj/effect/temp_visual/dragonfire(T)
 		new /obj/effect/curtain_fire(T, PILLAR_OF_FLAME_CURTAIN_LIFE, caster, aim_zone, 1)
-		T.fire_act(maxlevel = 1)
+//		T.fire_act(maxlevel = 1)
 		for(var/atom/A in T)
 			A.fire_act()
 		for(var/mob/living/L in T)
@@ -417,7 +417,7 @@
 		new /obj/effect/temp_visual/fire(T)
 		if(prob(50))
 			new /obj/effect/temp_visual/explosion(T)
-		T.fire_act(maxlevel = 1)
+//		T.fire_act(maxlevel = 1)
 		if(prob(hotspot_chance))
 			new /obj/effect/curtain_fire(T, hotspot_life, caster, null, 1)
 		if(istype(T, /turf/closed/wall))
