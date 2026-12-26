@@ -497,6 +497,16 @@
 	deathsight_message = "a place of frozen souls"
 	threat_region = THREAT_REGION_INFESTED_CITY
 
+/area/rogue/under/cave/infestedbastion
+	name = "Glory's Remnants"
+	icon_state = "decap"
+	first_time_text = "Glory's Remnants"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	deathsight_message = "a place of flickering glory"
+	threat_region = THREAT_REGION_INFESTED_CITY
+
 /area/rogue/under/cave/stolenflamedungeon
 	name = "Palace Of The Holy Flame"
 	icon_state = "decap"
@@ -505,4 +515,4 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	deathsight_message = "a place of stolen fire"
-	threat_region = THREAT_REGION_INFESTED_CITY
+	threat_region = THREAT_REGION_SALT_BASIN
