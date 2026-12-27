@@ -231,7 +231,7 @@
 	name = "transmutation equipment"
 	category = "Table"
 	result = list(/obj/item/trans_table_upgrade)
-	reqs = list(/obj/item/ingot/iron = 3, /obj/item/magic/leyline, /obj/item/magic/melded/t2)
+	reqs = list(/obj/item/ingot/tin = 1, /obj/item/ingot/copper, /obj/item/magic/leyline, /obj/item/magic/melded/t1)
 	craftdiff = 1
 	verbage_simple = "forge"
 
