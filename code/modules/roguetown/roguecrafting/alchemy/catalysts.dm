@@ -56,6 +56,7 @@
 	desc = "A gemstone of purest silver, banded in Her gold. Noc's greatest mystery, and Otava's biggest secret. It's warm in your hands - and burns at your fingers if they're bare, like you too have some small scorn from this object."
 	recipe_base_type = /datum/transmutation_recipe/argyropoeia
 	materia = list(/datum/materia_aspect/lunar, /datum/materia_aspect/malleability, /datum/materia_aspect/rubedo) // hey i wonder why this has the paradox slash divine aspect
+	seed_item = /obj/item/clothing/neck/roguetown/psicross/noc
 	difficulty = 7 // (if it _was_ craftable it'd have the highest difficulty)
 
 /obj/item/alch/precursor/nigredo
