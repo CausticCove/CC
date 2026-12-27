@@ -231,8 +231,16 @@
 	name = "transmutation equipment"
 	category = "Table"
 	result = list(/obj/item/trans_table_upgrade)
-	reqs = list(/obj/item/ingot/tin = 1, /obj/item/ingot/copper = 1, /obj/item/magic/leyline = 1, /obj/item/magic/melded/t1 = 1)
-	craftdiff = 1
+	reqs = list(/obj/item/ingot/tin = 3, /obj/item/magic/melded/t1 = 1)
+	craftdiff = 4
+	verbage_simple = "forge"
+
+/datum/crafting_recipe/roguetown/alchemy/transmutation_equipment
+	name = "transmutation equipment"
+	category = "Table"
+	result = list(/obj/item/trans_table_upgrade)
+	reqs = list(/obj/item/ingot/copper = 3, /obj/item/magic/melded/t1 = 1)
+	craftdiff = 4
 	verbage_simple = "forge"
 
 /// bottle craft
