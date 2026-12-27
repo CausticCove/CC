@@ -48,7 +48,7 @@
 	user.visible_message(span_notice("[user] transmutes [(gender == PLURAL) ? "some" : a_or_an(result_name)] [result_name]!"), span_notice("I transmute [(gender == PLURAL) ? "some" : a_or_an(result_name)] [result_name]!"))
 
 /proc/can_transmute(mob/user) // exact condition may be changed later
-	return HAS_TRAIT(user, TRAIT_ALCHEMY_EXPERT) && HAS_TRAIT(user, TRAIT_ARCYNE)
+	return HAS_TRAIT(user, TRAIT_ARCYNE)
 
 /datum/transmutation_recipe/proc/a_or_an(string) // i hate byond macros!!!!
 	if(regex(@"^[aeiou]").Find(string))
