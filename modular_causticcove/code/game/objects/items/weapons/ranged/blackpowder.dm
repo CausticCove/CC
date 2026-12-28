@@ -29,7 +29,7 @@
 	minstr = 6
 	experimental_onback = TRUE
 	cartridge_wording = "musketball"
-	obj_flags = UNIQUE_RENAME
+	obj_flags = CAN_BE_HIT | UNIQUE_RENAME | CLAMP_BREAK // CC edit. Usual rogueweapon obj_flags. Allows them to be damaged manually
 	load_sound = 'modular_causticcove/sound/arquebus/musketload.ogg'
 	fire_sound = 'modular_causticcove/sound/arquebus/arquefire.ogg'
 	anvilrepair = /datum/skill/craft/weaponsmithing
@@ -182,6 +182,8 @@
 			to_chat(user, span_warning("There's already a [R.name] inside of [src]."))
 			return
 		user.stop_sound_channel(gun_sound_channel)
+	else
+		..() // CC edit. Allows guns to be repaired. Or broken with big axes
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/blackpowder/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
 	var/firearm_skill = (user?.mind ? user.get_skill_level(ranged_skill) : 1)

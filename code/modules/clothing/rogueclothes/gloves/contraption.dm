@@ -105,6 +105,8 @@
 			current_charge += charge_per_prime
 			playsound(src, 'sound/combat/hits/blunt/woodblunt (2).ogg', 100, TRUE)
 			qdel(I)
+	else
+		..() // CC edit. Allows the gauntlets to be repaired. Or broken with big axes
 
 /obj/item/clothing/gloves/roguetown/chain/contraption/voltic/get_mechanics_examine(mob/user)
 	. = ..()

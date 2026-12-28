@@ -235,6 +235,13 @@
 	name = "raw [active_recipe.name]"
 	var/list/cook_hints = get_cook_hints()
 	to_chat(user, span_nicegreen("[name] is prepared.[length(cook_hints) ? " [cook_hints.Join(" ")]" : " It is ready to be cooked."]"))
+
+	// CC edit start. Prevents pies from having #FFFFFF fillings, instead of their proper color
+	var/obj/item/reagent_containers/food/snacks/filledpie = active_recipe.result_type
+	if(filledpie.filling_color)
+		filling_color = filledpie.filling_color
+	// CC edit end.
+
 	active_recipe = null
 	current_step = 1
 

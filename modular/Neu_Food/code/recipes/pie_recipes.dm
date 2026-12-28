@@ -46,7 +46,7 @@
 		/obj/item/reagent_containers/food/snacks/rogue/meat/mince/beef,
 		/obj/item/reagent_containers/food/snacks/rogue/piedough,
 	)
-	result_type = /obj/item/reagent_containers/food/snacks/rogue/pie/cooked/meat
+	result_type = /obj/item/reagent_containers/food/snacks/rogue/pie/cooked/meat/meat // CC edit. Moves recipe from base item to the proper meat pie
 	result_smell = /datum/pollutant/food/meat_pie
 	step_overlays = list(
 		list(PIE_DMI, "fill_meat1"),
