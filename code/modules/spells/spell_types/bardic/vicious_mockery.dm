@@ -35,7 +35,7 @@ GLOBAL_LIST_INIT(mockery_insults, list(
 	primary_resource_type = SPELL_COST_STAMINA
 	primary_resource_cost = SPELLCOST_MINOR_PROJECTILE
 
-	invocation_type = INVOCATION_NONE
+	invocation_type = INVOCATION_EMOTE
 	charge_required = TRUE
 	weapon_cast_penalized = FALSE
 	charge_time = CHARGETIME_POKE
