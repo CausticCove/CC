@@ -2423,3 +2423,13 @@
 	additional_items = list(/obj/item/ingot/gold, /obj/item/natural/silk, /obj/item/natural/silk)
 	created_item = /obj/item/clothing/shoes/roguetown/boots/armor/gold
 	display_category = ITEM_CAT_ARMOR_BOOTS
+
+//Caustic Edit: Add
+/datum/anvil_recipe/armor/steel/volfhelm
+	name = "Volfskulle Bascinet, Steel"
+	req_bar = /obj/item/ingot/steel
+	req_blade = /obj/item/blade/steel_plate
+	additional_items = list(/obj/item/ingot/steel)
+	created_item = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate
+	display_category = ITEM_CAT_ARMOR_HELMETS
+//Caustic Edit: End
