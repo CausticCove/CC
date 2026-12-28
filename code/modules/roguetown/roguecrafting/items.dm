@@ -100,6 +100,8 @@
 	verbage_simple = "tie"
 	verbage = "tie"
 
+	subtype_reqs = TRUE // CC edit. Allows using any pouch (even the cloth ones) to upgrade the belts.
+
 /datum/crafting_recipe/roguetown/survival/clothbelt
 	name = "cloth belt"
 	result = /obj/item/storage/belt/rogue/leather/cloth
@@ -139,6 +141,8 @@
 	craftdiff = 1
 	verbage_simple = "tie"
 	verbage = "ties"
+
+	subtype_reqs = TRUE // CC edit. Allows using any pouch (even the cloth ones) to upgrade the belts.
 
 /datum/crafting_recipe/roguetown/survival/unropebelt
 	name = "untie rope belt"
