@@ -35,7 +35,7 @@ GLOBAL_LIST_INIT(mockery_insults, list(
 	primary_resource_type = SPELL_COST_STAMINA
 	primary_resource_cost = SPELLCOST_MINOR_PROJECTILE
 
-	invocation_type = INVOCATION_SHOUT
+	invocation_type = INVOCATION_EMOTE
 	charge_required = TRUE
 	weapon_cast_penalized = FALSE
 	charge_time = CHARGETIME_POKE
@@ -49,7 +49,8 @@ GLOBAL_LIST_INIT(mockery_insults, list(
 	var/mob/living/carbon/human/H = owner
 	if(!ishuman(H))
 		return
-	H.say(pick(GLOB.mockery_insults), forced = "spell", language = /datum/language/common)
+	if(!HAS_TRAIT(H, TRAIT_PERMAMUTE)) //Caustic Edit
+		H.say(pick(GLOB.mockery_insults), forced = "spell", language = /datum/language/common)
 	. = ..()
 
 // ---- Mockery Projectile ----

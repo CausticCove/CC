@@ -261,3 +261,31 @@
 	icon_state = "whisper"
 	speak_emote = list("mutters", "speaks softly")
 	voiceclips = list() // i have no ideas
+
+/datum/status_effect/debuff/iron_weakness
+	id = "iron_weakness"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/iron_weakness
+	effectedstats = list(STATKEY_SPD = -5) // oof
+	duration = 30 SECONDS
+
+/datum/status_effect/debuff/iron_weakness/on_apply()
+	. = ..()
+	owner.movement_type = GROUND // no flight for youuu
+	ADD_TRAIT(owner, TRAIT_SPELLCOCKBLOCK, TRAIT_GENERIC)
+
+/datum/status_effect/debuff/iron_weakness/on_remove()
+	. = ..()
+	var/still_has_iron = FALSE
+	for(var/obj/item/I in owner.contents)
+		if(I.is_iron())
+			still_has_iron = TRUE
+			break
+	owner.movement_type = initial(owner.movement_type)
+	REMOVE_TRAIT(owner, TRAIT_SPELLCOCKBLOCK, TRAIT_GENERIC)
+	if(still_has_iron)
+		spawn(1)
+			owner.apply_status_effect(/datum/status_effect/debuff/iron_weakness) // it shouldn't go away if you're still ironclad
+
+/atom/movable/screen/alert/status_effect/debuff/iron_weakness
+	name = "Iron Weakness"
+	desc = "Curse this damnable metal! It weighs upon me heavily, and renders my magic useless to boot!"

@@ -318,7 +318,7 @@
 	keys = list(/obj/item/roguekey/priest, /obj/item/roguekey/church, /obj/item/roguekey/graveyard, /obj/item/roguekey/keeper)
 
 /obj/item/storage/keyring/keeper
-	keys = list(/obj/item/roguekey/keeper, /obj/item/roguekey/keeper_inner)
+	keys = list(/obj/item/roguekey/keeper, /obj/item/roguekey/keeper_inner, /obj/item/roguekey/church) //caustic edit: Gives keys for ease of access and low pop
 
 /obj/item/storage/keyring/acolyte //General access
 	keys = list(/obj/item/roguekey/church, /obj/item/roguekey/graveyard, /obj/item/roguekey/keeper)
